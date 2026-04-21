@@ -1,0 +1,12 @@
+{
+  "final_stats": {
+    "total_steps": 0,
+    "successful_actions": 1,
+    "failed_actions": 1,
+    "inquiry_events": 0,
+    "distillation_events": 0
+  },
+  "snapshot_id": "snapshot_post_execution_20260417_181248",
+  "timing": "post_execution",
+  "timestamp": "2026-04-17T18:12:48.755631"
+}

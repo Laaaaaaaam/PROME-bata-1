@@ -1,0 +1,58 @@
+{
+  "experiment_name": "自动化网页学习实验",
+  "version": "3.0",
+  "description": "使用三脑架构实现零硬编码的网页学习实验",
+  "target_website": {
+    "game_name": "Slay the Spire 2",
+    "search_query": "杀戮尖塔 2 Steam 官方页面",
+    "url_source": "search_engine",
+    "expected_content_keywords": ["卡牌", "Roguelike", "Mega Crit"]
+  },
+  "browser_config": {
+    "browser_name": "edge",
+    "load_timeout_seconds": 10,
+    "scroll_times": 3,
+    "scroll_direction": "down"
+  },
+  "llm_config": {
+    "model": "qwen3.5:4b",
+    "base_url": "http://localhost:11434/v1",
+    "temperature": 0.7,
+    "max_tokens": 2000
+  },
+  "perception_config": {
+    "mode": "yolo_ocr",
+    "warmup_enabled": true
+  },
+  "learning_config": {
+    "content_analysis_prompt": "请分析以下网页内容，提取关键信息",
+    "expected_knowledge_types": ["游戏机制", "角色属性", "卡牌系统", "战斗规则"],
+    "min_elements_detected": 1,
+    "output_format": "structured"
+  },
+  "expected_results": {
+    "knowledge_extraction": {
+      "game_mechanics": "游戏的核心玩法和机制",
+      "character_attributes": "角色的基本属性（生命、能量、手牌等）",
+      "card_system": "卡牌系统的运作方式",
+      "combat_rules": "战斗规则和策略"
+    },
+    "code_generation": {
+      "expected_classes": ["Character", "Card", "Battle"],
+      "expected_methods": ["attack", "defend", "use_card"],
+      "code_quality": "结构清晰、包含注释、异常处理"
+    },
+    "success_criteria": {
+      "min_ocr_elements": 1,
+      "llm_response_received": true,
+      "knowledge_extracted": true,
+      "code_generated": true
+    }
+  },
+  "logging_config": {
+    "log_level": "INFO",
+    "log_format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "save_screenshot": true,
+    "screenshot_path": "temp/experiment_screenshot.png"
+  }
+}

@@ -1,0 +1,4 @@
+"""
+K6 Test Results Directory
+This directory stores k6 test results in JSON format.
+"""

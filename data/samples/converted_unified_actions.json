@@ -1,0 +1,262 @@
+[
+  {
+    "action_id": "edge_0000",
+    "skill_name": "click_login_btn",
+    "parameters": {},
+    "from_state_id": "start_page",
+    "expected_outcome": {
+      "confidence": 0.75,
+      "description": "高成功率操作",
+      "estimated_reward": 0.8,
+      "data_source": "基于15次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.8"
+  },
+  {
+    "action_id": "edge_0001",
+    "skill_name": "submit_login",
+    "parameters": {},
+    "from_state_id": "login_page",
+    "expected_outcome": {
+      "confidence": 1.0,
+      "description": "高成功率操作",
+      "estimated_reward": 0.9,
+      "data_source": "基于20次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.9"
+  },
+  {
+    "action_id": "edge_0002",
+    "skill_name": "click_profile",
+    "parameters": {},
+    "from_state_id": "dashboard",
+    "expected_outcome": {
+      "confidence": 0.5,
+      "description": "高成功率操作",
+      "estimated_reward": 0.7,
+      "data_source": "基于10次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.7"
+  },
+  {
+    "action_id": "edge_0003",
+    "skill_name": "click_edit_btn",
+    "parameters": {},
+    "from_state_id": "profile_page",
+    "expected_outcome": {
+      "confidence": 0.4,
+      "description": "高成功率操作",
+      "estimated_reward": 0.6,
+      "data_source": "基于8次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.6"
+  },
+  {
+    "action_id": "edge_0004",
+    "skill_name": "save_profile",
+    "parameters": {},
+    "from_state_id": "edit_profile",
+    "expected_outcome": {
+      "confidence": 0.6,
+      "description": "高成功率操作",
+      "estimated_reward": 0.85,
+      "data_source": "基于12次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.85"
+  },
+  {
+    "action_id": "edge_0005",
+    "skill_name": "click_settings",
+    "parameters": {},
+    "from_state_id": "dashboard",
+    "expected_outcome": {
+      "confidence": 0.3,
+      "description": "中等成功率操作",
+      "estimated_reward": 0.5,
+      "data_source": "基于6次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.5"
+  },
+  {
+    "action_id": "edge_0006",
+    "skill_name": "back_to_dashboard",
+    "parameters": {},
+    "from_state_id": "settings_page",
+    "expected_outcome": {
+      "confidence": 0.25,
+      "description": "中等成功率操作",
+      "estimated_reward": 0.4,
+      "data_source": "基于5次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.4"
+  },
+  {
+    "action_id": "edge_0007",
+    "skill_name": "execute_search",
+    "parameters": {},
+    "from_state_id": "dashboard",
+    "expected_outcome": {
+      "confidence": 1.0,
+      "description": "高成功率操作",
+      "estimated_reward": 0.75,
+      "data_source": "基于25次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.75"
+  },
+  {
+    "action_id": "edge_0008",
+    "skill_name": "click_result",
+    "parameters": {},
+    "from_state_id": "search_results",
+    "expected_outcome": {
+      "confidence": 0.9,
+      "description": "高成功率操作",
+      "estimated_reward": 0.65,
+      "data_source": "基于18次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.65"
+  },
+  {
+    "action_id": "edge_0009",
+    "skill_name": "back_to_search",
+    "parameters": {},
+    "from_state_id": "detail_page",
+    "expected_outcome": {
+      "confidence": 0.75,
+      "description": "中等成功率操作",
+      "estimated_reward": 0.3,
+      "data_source": "基于15次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.3"
+  },
+  {
+    "action_id": "edge_0010",
+    "skill_name": "click_invalid_link",
+    "parameters": {},
+    "from_state_id": "start_page",
+    "expected_outcome": {
+      "confidence": 0.15,
+      "description": "高风险操作，建议避免",
+      "estimated_reward": -0.5,
+      "data_source": "基于3次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=-0.5"
+  },
+  {
+    "action_id": "edge_0011",
+    "skill_name": "submit_wrong_pwd",
+    "parameters": {},
+    "from_state_id": "login_page",
+    "expected_outcome": {
+      "confidence": 0.5,
+      "description": "高风险操作，建议避免",
+      "estimated_reward": -0.8,
+      "data_source": "基于10次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=-0.8"
+  },
+  {
+    "action_id": "edge_0012",
+    "skill_name": "access_forbidden",
+    "parameters": {},
+    "from_state_id": "dashboard",
+    "expected_outcome": {
+      "confidence": 0.1,
+      "description": "高风险操作，建议避免",
+      "estimated_reward": -0.9,
+      "data_source": "基于2次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=-0.9"
+  },
+  {
+    "action_id": "edge_0013",
+    "skill_name": "save_invalid_config",
+    "parameters": {},
+    "from_state_id": "settings_page",
+    "expected_outcome": {
+      "confidence": 0.2,
+      "description": "高风险操作，建议避免",
+      "estimated_reward": -0.6,
+      "data_source": "基于4次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=-0.6"
+  },
+  {
+    "action_id": "edge_0014",
+    "skill_name": "click_deleted_item",
+    "parameters": {},
+    "from_state_id": "search_results",
+    "expected_outcome": {
+      "confidence": 0.3,
+      "description": "低成功率操作",
+      "estimated_reward": -0.4,
+      "data_source": "基于6次执行历史"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=-0.4"
+  },
+  {
+    "action_id": "edge_0015",
+    "skill_name": "explore_new_feature",
+    "parameters": {},
+    "from_state_id": "dashboard",
+    "expected_outcome": {
+      "confidence": 0.0,
+      "description": "未探索的边，无历史数据",
+      "estimated_reward": 0.0,
+      "data_source": "无"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.0"
+  },
+  {
+    "action_id": "edge_0016",
+    "skill_name": "try_export_data",
+    "parameters": {},
+    "from_state_id": "profile_page",
+    "expected_outcome": {
+      "confidence": 0.0,
+      "description": "未探索的边，无历史数据",
+      "estimated_reward": 0.0,
+      "data_source": "无"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.0"
+  },
+  {
+    "action_id": "edge_0017",
+    "skill_name": "reset_all_settings",
+    "parameters": {},
+    "from_state_id": "settings_page",
+    "expected_outcome": {
+      "confidence": 0.0,
+      "description": "未探索的边，无历史数据",
+      "estimated_reward": 0.0,
+      "data_source": "无"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.0"
+  },
+  {
+    "action_id": "edge_0018",
+    "skill_name": "share_to_external",
+    "parameters": {},
+    "from_state_id": "detail_page",
+    "expected_outcome": {
+      "confidence": 0.0,
+      "description": "未探索的边，无历史数据",
+      "estimated_reward": 0.0,
+      "data_source": "无"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.0"
+  },
+  {
+    "action_id": "edge_0019",
+    "skill_name": "export_search_results",
+    "parameters": {},
+    "from_state_id": "search_results",
+    "expected_outcome": {
+      "confidence": 0.0,
+      "description": "未探索的边，无历史数据",
+      "estimated_reward": 0.0,
+      "data_source": "无"
+    },
+    "reasoning": "[待设计] reasoning需要LLM生成，当前基于avg_reward=0.0"
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "experiment_info": {
+    "start_time": "2026-04-19T02:08:09.480297",
+    "end_time": "2026-04-19T02:08:09.481807",
+    "duration_seconds": 0.00151,
+    "total_events": 3,
+    "total_execution_logs": 1,
+    "total_bandit_stats": 1
+  },
+  "ucb_metrics": {
+    "total_skill_selections": 1,
+    "epsilon_explorations": 0,
+    "ucb_selections": 1,
+    "single_candidate_selections": 0,
+    "disabled_selections": 0,
+    "reward_updates": 1,
+    "skipped_updates": 1
+  },
+  "event_summary": {
+    "bandit.skill_selected": 1,
+    "bandit.reward_updated": 1,
+    "bandit.update_skipped": 1
+  },
+  "stat_summary": [
+    {
+      "key": "skill2@v1",
+      "skill_id": "skill2",
+      "skill_version": "v1",
+      "visit_count": 5.0,
+      "mean_reward": 0.9,
+      "last_updated_at": "2026-04-19T02:08:09.481807"
+    }
+  ],
+  "execution_summary": {
+    "success_count": 1,
+    "failure_count": 0,
+    "success_rate": 1.0
+  },
+  "detailed_events": [
+    {
+      "timestamp": "2026-04-19T02:08:09.480297",
+      "event_name": "bandit.skill_selected",
+      "data": {
+        "reason": "ucb",
+        "scores": [
+          0.8,
+          0.9,
+          0.7
+        ],
+        "chosen_index": 1,
+        "candidates_count": 3,
+        "total_visits": 10,
+        "exploitation": 0.9,
+        "exploration_bonus": 0.1,
+        "candidates": [
+          "skill1@v1",
+          "skill2@v1",
+          "skill3@v1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-04-19T02:08:09.481807",
+      "event_name": "bandit.reward_updated",
+      "data": {
+        "skill_id": "skill2",
+        "version": "v1",
+        "reward": 1.0,
+        "new_mean": 0.9,
+        "visit_count": 5
+      }
+    },
+    {
+      "timestamp": "2026-04-19T02:08:09.481807",
+      "event_name": "bandit.update_skipped",
+      "data": {
+        "skill_id": "skill1",
+        "version": "v1",
+        "reason": "ENV_VARIANCE"
+      }
+    }
+  ],
+  "detailed_stats": {
+    "skill2@v1": {
+      "skill_id": "skill2",
+      "skill_version": "v1",
+      "visit_count": 5.0,
+      "total_reward": 4.5,
+      "squared_reward": 4.5,
+      "last_reward": 1.0,
+      "last_updated_at": "2026-04-19T02:08:09.481807",
+      "mean_reward": 0.9
+    }
+  },
+  "detailed_execution_logs": [
+    {
+      "skill_id": "skill2",
+      "skill_version": "v1",
+      "success": true,
+      "timestamp": "2026-04-19T02:08:09.481807",
+      "failure_mode": null,
+      "reward_components": {
+        "success_base": 1.0,
+        "speed_factor": 0.8,
+        "progress_factor": 0.9,
+        "penalty": 0.0
+      }
+    }
+  ]
+}

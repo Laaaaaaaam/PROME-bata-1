@@ -1,0 +1,362 @@
+[
+  {
+    "reaction_id": "3f68ffed-67f0-4daf-8346-3c0e5ef8dc98",
+    "action_id": "click_element",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0000_after",
+      "timestamp": 1776603831.344009,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0000_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 150.0,
+    "reward": 0.8,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "b198e47f-54d1-4cc4-8452-190acbf28984",
+    "action_id": "type_text",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0001_after",
+      "timestamp": 1776603831.344009,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0001_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 200.0,
+    "reward": 0.9,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "299b479c-b90f-48f7-a262-2b5fec749847",
+    "action_id": "navigate_page",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0002_after",
+      "timestamp": 1776603831.344009,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0002_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 250.0,
+    "reward": 0.7,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "4fa5a6ca-d9ad-42a9-9a4d-524f16b77c94",
+    "action_id": "select_option",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0003_after",
+      "timestamp": 1776603831.344009,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0003_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 300.0,
+    "reward": 0.6,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "e77a8844-fc4b-4797-96c4-98f39bf3b17e",
+    "action_id": "submit_form",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0004_after",
+      "timestamp": 1776603831.344009,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0004_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 350.0,
+    "reward": 0.85,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "e05ee512-0498-47c7-ba6a-ff22be8aa534",
+    "action_id": "open_file",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0005_after",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0005_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 400.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "e03cd497-c5f3-45db-b5f2-857dc413906b",
+    "action_id": "drag_drop",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0006_after",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0006_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 450.0,
+    "reward": 0.4,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "fe021f40-ed13-48e4-afb7-c64bfdb872b8",
+    "action_id": "scroll_page",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0007_after",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0007_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 500.0,
+    "reward": 0.75,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "9c8cefb5-4631-43ea-8482-167fd2831ee9",
+    "action_id": "wait_element",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0008_after",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0008_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 550.0,
+    "reward": 0.65,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "22f53cce-7008-41b2-9476-479070d9b51c",
+    "action_id": "extract_data",
+    "success": true,
+    "actual_observation": {
+      "state_id": "state_0009_after",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ActionResult",
+        "before_state_id": "state_0009_before"
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 600.0,
+    "reward": 0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "76b06c0d-10a1-4816-903f-ba6e12406e18",
+    "action_id": "action_76b06c0d",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "not_found",
+    "error_message": "元素未找到",
+    "duration_ms": 5000.0,
+    "reward": -0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "49f1d97d-543a-441a-aca2-d9cfedf71542",
+    "action_id": "action_49f1d97d",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "timeout",
+    "error_message": "操作超时",
+    "duration_ms": 6000.0,
+    "reward": -0.8,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "205504ea-abfd-4650-bcd2-3a390bd0bf8b",
+    "action_id": "action_205504ea",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "parameter_error",
+    "error_message": "参数格式错误",
+    "duration_ms": 7000.0,
+    "reward": -0.9,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "0b71cb36-2073-4268-a744-18c1a2e45b80",
+    "action_id": "action_0b71cb36",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "permission_error",
+    "error_message": "权限不足",
+    "duration_ms": 8000.0,
+    "reward": -0.6,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "fa4aa8bb-1c44-4608-a99c-9a01053ec03e",
+    "action_id": "action_fa4aa8bb",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "network_error",
+    "error_message": "网络连接失败",
+    "duration_ms": 9000.0,
+    "reward": -0.4,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "102f6b16-2fea-46d2-8729-53e0f2657b80",
+    "action_id": "action_102f6b16",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "resource_error",
+    "error_message": "资源不可用",
+    "duration_ms": 10000.0,
+    "reward": 0.0,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "22161794-14ca-42ea-bae4-bf379208a6ea",
+    "action_id": "action_22161794",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "state_error",
+    "error_message": "状态不一致",
+    "duration_ms": 11000.0,
+    "reward": 0.0,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "ca05292e-a411-42b8-8f79-88bf230fc8a2",
+    "action_id": "action_ca05292e",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "execution_error",
+    "error_message": "执行异常",
+    "duration_ms": 12000.0,
+    "reward": 0.0,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "dd7995c7-7428-483e-a525-d1a58a998f99",
+    "action_id": "action_dd7995c7",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "not_found",
+    "error_message": "元素被遮挡",
+    "duration_ms": 13000.0,
+    "reward": 0.0,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "61312c68-b8a2-483b-a247-e6eac92fb85a",
+    "action_id": "action_61312c68",
+    "success": false,
+    "actual_observation": null,
+    "error_type": "timeout",
+    "error_message": "响应超时",
+    "duration_ms": 14000.0,
+    "reward": 0.0,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prome Agent System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="window">
+        <!-- Mac 风格标题栏 -->
+        <div class="title-bar">
+            <div class="traffic-lights">
+                <div class="light red"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
+            </div>
+            <div class="title">Prome Agent System</div>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-container">
+            <!-- 左侧边栏 -->
+            <div class="sidebar">
+                <div class="user-info">
+                    <div class="avatar">🤖</div>
+                    <div class="user-name">Prome AI</div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="搜索">
+                    <button>+</button>
+                </div>
+
+                <div class="chat-list">
+                    <div class="chat-item active">
+                        <div class="chat-avatar">💬</div>
+                        <div class="chat-content">
+                            <div class="chat-name">智能助手</div>
+                            <div class="chat-preview">随时为您服务</div>
+                        </div>
+                        <div class="chat-time">现在</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧聊天区 -->
+            <div class="chat-area">
+                <!-- 聊天头部 -->
+                <div class="chat-header">
+                    <div class="header-title">智能助手</div>
+                    <div class="header-actions">
+                        <button title="语音通话">📞</button>
+                        <button id="settingsBtn" title="设置">⚙️</button>
+                        <button title="更多">⋯</button>
+                    </div>
+
+                <!-- 设置面板 -->
+                <div id="settingsPanel" class="settings-panel">
+                    <div class="settings-header">
+                        <h3>模型设置</h3>
+                        <button id="closeSettings">×</button>
+                    </div>
+                    <div class="settings-content">
+                        <div class="setting-item">
+                            <label for="modelSelect">AI 模型</label>
+                            <select id="modelSelect">
+                                <option value="glm-4-flash">智谱 AI (GLM-4-Flash)</option>
+                                <option value="glm-4.7-flash">智谱 AI (GLM-4.7-Flash)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="apiKeyInput">API 密钥</label>
+                            <div class="api-key-input">
+                                <input type="password" id="apiKeyInput" placeholder="请输入 API 密钥">
+                                <button id="toggleApiKey" title="显示/隐藏">👁️</button>
+                            </div>
+                            <div id="apiKeyStatus" class="status-message"></div>
+                        </div>
+                        <div class="setting-actions">
+                            <button id="saveSettings" class="save-btn">保存设置</button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- 消息列表 -->
+                <div class="message-list" id="messageList">
+                    <div class="message system-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-bubble system">
+                            您好！我是 Prome 智能助手，可以帮您执行各种任务。请输入您的指令。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 输入区域 -->
+                <div class="input-area">
+                    <div class="input-tools">
+                        <button title="表情">😊</button>
+                        <button title="附件">📎</button>
+                        <button title="截图">✂️</button>
+                    </div>
+                    <textarea id="messageInput" placeholder="输入消息..." rows="1"></textarea>
+                    <button id="sendBtn" class="send-btn">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

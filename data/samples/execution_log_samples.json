@@ -1,0 +1,742 @@
+[
+  {
+    "log_id": "3cb5fd9d-bc5a-4385-a862-c36a89467718",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0000_pre",
+      "features": {
+        "page_url": "https://example.com/page/0",
+        "element_count": 10
+      }
+    },
+    "action": {
+      "action_id": "2d2a2f97-ba81-44e5-85bb-b2fe1bdac485",
+      "skill_name": "click_button",
+      "parameters": {
+        "target": "element_0"
+      }
+    },
+    "expected_outcome": "按钮被点击",
+    "actual_feedback": {
+      "status": "success",
+      "details": "按钮成功点击"
+    },
+    "post_state": {
+      "state_id": "exec_state_0000_post",
+      "features": {
+        "page_url": "https://example.com/page/0",
+        "element_count": 11
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "click_button"
+    }
+  },
+  {
+    "log_id": "48fb96b7-3078-4c6c-aeef-ea5d63aa919b",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0001_pre",
+      "features": {
+        "page_url": "https://example.com/page/1",
+        "element_count": 11
+      }
+    },
+    "action": {
+      "action_id": "0bd87838-8602-4b5e-8bef-4a92d067a125",
+      "skill_name": "input_text",
+      "parameters": {
+        "target": "element_1"
+      }
+    },
+    "expected_outcome": "文本已输入",
+    "actual_feedback": {
+      "status": "success",
+      "details": "文本成功输入到输入框"
+    },
+    "post_state": {
+      "state_id": "exec_state_0001_post",
+      "features": {
+        "page_url": "https://example.com/page/1",
+        "element_count": 12
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "input_text"
+    }
+  },
+  {
+    "log_id": "4bab7b49-5be7-4aa0-8c7c-af789fe4de50",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0002_pre",
+      "features": {
+        "page_url": "https://example.com/page/2",
+        "element_count": 12
+      }
+    },
+    "action": {
+      "action_id": "aff92e24-1eda-42a7-876a-d1bc131af38f",
+      "skill_name": "navigate_url",
+      "parameters": {
+        "target": "element_2"
+      }
+    },
+    "expected_outcome": "页面加载完成",
+    "actual_feedback": {
+      "status": "success",
+      "details": "页面成功加载"
+    },
+    "post_state": {
+      "state_id": "exec_state_0002_post",
+      "features": {
+        "page_url": "https://example.com/page/2",
+        "element_count": 13
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "navigate_url"
+    }
+  },
+  {
+    "log_id": "8a006aee-725a-45d4-b7ef-e30614465cea",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0003_pre",
+      "features": {
+        "page_url": "https://example.com/page/3",
+        "element_count": 13
+      }
+    },
+    "action": {
+      "action_id": "cdc497b4-93c7-4795-a5eb-41347080d219",
+      "skill_name": "select_item",
+      "parameters": {
+        "target": "element_3"
+      }
+    },
+    "expected_outcome": "选项已选中",
+    "actual_feedback": {
+      "status": "success",
+      "details": "选项成功选中"
+    },
+    "post_state": {
+      "state_id": "exec_state_0003_post",
+      "features": {
+        "page_url": "https://example.com/page/3",
+        "element_count": 14
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "select_item"
+    }
+  },
+  {
+    "log_id": "09753bc2-afbb-4d95-ae95-5a5dbe91e4a1",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0004_pre",
+      "features": {
+        "page_url": "https://example.com/page/4",
+        "element_count": 14
+      }
+    },
+    "action": {
+      "action_id": "c490eb41-7fee-4549-a1a3-6550fd2b4bdd",
+      "skill_name": "submit_data",
+      "parameters": {
+        "target": "element_4"
+      }
+    },
+    "expected_outcome": "数据提交成功",
+    "actual_feedback": {
+      "status": "success",
+      "details": "服务器返回成功响应"
+    },
+    "post_state": {
+      "state_id": "exec_state_0004_post",
+      "features": {
+        "page_url": "https://example.com/page/4",
+        "element_count": 15
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "submit_data"
+    }
+  },
+  {
+    "log_id": "cfaee7f7-4d86-4009-b968-bddc6a90e2e6",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0005_pre",
+      "features": {
+        "page_url": "https://example.com/page/5",
+        "element_count": 15
+      }
+    },
+    "action": {
+      "action_id": "243eb0a3-4726-4366-b079-5cdabfc3d2c2",
+      "skill_name": "read_file",
+      "parameters": {
+        "target": "element_5"
+      }
+    },
+    "expected_outcome": "文件内容读取",
+    "actual_feedback": {
+      "status": "success",
+      "details": "文件内容成功读取"
+    },
+    "post_state": {
+      "state_id": "exec_state_0005_post",
+      "features": {
+        "page_url": "https://example.com/page/5",
+        "element_count": 16
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "read_file"
+    }
+  },
+  {
+    "log_id": "ea535873-200f-462a-954d-bf3a8e09a306",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0006_pre",
+      "features": {
+        "page_url": "https://example.com/page/6",
+        "element_count": 16
+      }
+    },
+    "action": {
+      "action_id": "d58db496-9428-4fc0-8941-9ffdea42eadc",
+      "skill_name": "move_element",
+      "parameters": {
+        "target": "element_6"
+      }
+    },
+    "expected_outcome": "元素移动完成",
+    "actual_feedback": {
+      "status": "success",
+      "details": "元素成功移动到目标位置"
+    },
+    "post_state": {
+      "state_id": "exec_state_0006_post",
+      "features": {
+        "page_url": "https://example.com/page/6",
+        "element_count": 17
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "move_element"
+    }
+  },
+  {
+    "log_id": "28226c50-d7cc-4fa7-bacb-a767e1b5297f",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0007_pre",
+      "features": {
+        "page_url": "https://example.com/page/7",
+        "element_count": 17
+      }
+    },
+    "action": {
+      "action_id": "f44d2e0e-11b2-4903-8896-24754ac14f7e",
+      "skill_name": "scroll_view",
+      "parameters": {
+        "target": "element_7"
+      }
+    },
+    "expected_outcome": "视图滚动完成",
+    "actual_feedback": {
+      "status": "success",
+      "details": "视图成功滚动到目标位置"
+    },
+    "post_state": {
+      "state_id": "exec_state_0007_post",
+      "features": {
+        "page_url": "https://example.com/page/7",
+        "element_count": 18
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "scroll_view"
+    }
+  },
+  {
+    "log_id": "0077a8c0-1ceb-4c11-bee2-0bca57dd6856",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0008_pre",
+      "features": {
+        "page_url": "https://example.com/page/8",
+        "element_count": 18
+      }
+    },
+    "action": {
+      "action_id": "df6640c8-3d35-415d-afa7-594da1789259",
+      "skill_name": "wait_timeout",
+      "parameters": {
+        "target": "element_8"
+      }
+    },
+    "expected_outcome": "等待元素出现",
+    "actual_feedback": {
+      "status": "success",
+      "details": "元素成功出现"
+    },
+    "post_state": {
+      "state_id": "exec_state_0008_post",
+      "features": {
+        "page_url": "https://example.com/page/8",
+        "element_count": 19
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "wait_timeout"
+    }
+  },
+  {
+    "log_id": "68f363df-3f0e-494c-83c5-debef0625144",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0009_pre",
+      "features": {
+        "page_url": "https://example.com/page/9",
+        "element_count": 19
+      }
+    },
+    "action": {
+      "action_id": "c7f7de96-3858-462b-b4eb-ab46453d1b26",
+      "skill_name": "parse_response",
+      "parameters": {
+        "target": "element_9"
+      }
+    },
+    "expected_outcome": "响应解析完成",
+    "actual_feedback": {
+      "status": "success",
+      "details": "JSON解析成功"
+    },
+    "post_state": {
+      "state_id": "exec_state_0009_post",
+      "features": {
+        "page_url": "https://example.com/page/9",
+        "element_count": 20
+      }
+    },
+    "success": true,
+    "error_delta": null,
+    "metadata": {
+      "sample_type": "success",
+      "scenario": "parse_response"
+    }
+  },
+  {
+    "log_id": "96b8dcda-1279-41e8-babe-7b219c435398",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0010_pre",
+      "features": {
+        "page_url": "https://example.com/page/10",
+        "element_count": 5
+      }
+    },
+    "action": {
+      "action_id": "f56474b9-14d2-4514-b680-272b52bdae15",
+      "skill_name": "click_hidden",
+      "parameters": {
+        "target": "element_10"
+      }
+    },
+    "expected_outcome": "元素被点击",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "元素不可见",
+      "error": "元素被其他层遮挡"
+    },
+    "post_state": {
+      "state_id": "exec_state_0010_post",
+      "features": {
+        "page_url": "https://example.com/page/10",
+        "element_count": 5
+      }
+    },
+    "success": false,
+    "error_delta": "元素被其他层遮挡",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "click_hidden",
+      "error_type": "元素被其他层遮挡"
+    }
+  },
+  {
+    "log_id": "c232a762-3768-4160-86ac-eb66914ce81d",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0011_pre",
+      "features": {
+        "page_url": "https://example.com/page/11",
+        "element_count": 6
+      }
+    },
+    "action": {
+      "action_id": "7bf77242-7990-4e58-824e-c7009070d409",
+      "skill_name": "input_disabled",
+      "parameters": {
+        "target": "element_11"
+      }
+    },
+    "expected_outcome": "文本已输入",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "输入框已禁用",
+      "error": "输入框处于禁用状态"
+    },
+    "post_state": {
+      "state_id": "exec_state_0011_post",
+      "features": {
+        "page_url": "https://example.com/page/11",
+        "element_count": 6
+      }
+    },
+    "success": false,
+    "error_delta": "输入框处于禁用状态",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "input_disabled",
+      "error_type": "输入框处于禁用状态"
+    }
+  },
+  {
+    "log_id": "afb82221-cdd6-4390-9ca1-f087390d9fa0",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0012_pre",
+      "features": {
+        "page_url": "https://example.com/page/12",
+        "element_count": 7
+      }
+    },
+    "action": {
+      "action_id": "05ac80ff-30ed-408d-8594-e1531f5896d2",
+      "skill_name": "navigate_404",
+      "parameters": {
+        "target": "element_12"
+      }
+    },
+    "expected_outcome": "页面加载完成",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "404错误",
+      "error": "目标页面不存在"
+    },
+    "post_state": {
+      "state_id": "exec_state_0012_post",
+      "features": {
+        "page_url": "https://example.com/page/12",
+        "element_count": 7
+      }
+    },
+    "success": false,
+    "error_delta": "目标页面不存在",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "navigate_404",
+      "error_type": "目标页面不存在"
+    }
+  },
+  {
+    "log_id": "5c375156-695f-4ede-84ea-2a0e96957aad",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0013_pre",
+      "features": {
+        "page_url": "https://example.com/page/13",
+        "element_count": 8
+      }
+    },
+    "action": {
+      "action_id": "9e2dfd8b-1ee1-4d4b-963b-b3fc1dffef5d",
+      "skill_name": "select_missing",
+      "parameters": {
+        "target": "element_13"
+      }
+    },
+    "expected_outcome": "选项已选中",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "选项不存在",
+      "error": "下拉列表中无该选项"
+    },
+    "post_state": {
+      "state_id": "exec_state_0013_post",
+      "features": {
+        "page_url": "https://example.com/page/13",
+        "element_count": 8
+      }
+    },
+    "success": false,
+    "error_delta": "下拉列表中无该选项",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "select_missing",
+      "error_type": "下拉列表中无该选项"
+    }
+  },
+  {
+    "log_id": "0815e887-66ee-40b2-8a9a-a4cd17f4baf6",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0014_pre",
+      "features": {
+        "page_url": "https://example.com/page/14",
+        "element_count": 9
+      }
+    },
+    "action": {
+      "action_id": "7a0764b5-41aa-4020-ba7f-03992d71be96",
+      "skill_name": "submit_invalid",
+      "parameters": {
+        "target": "element_14"
+      }
+    },
+    "expected_outcome": "数据提交成功",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "验证失败",
+      "error": "表单数据验证失败"
+    },
+    "post_state": {
+      "state_id": "exec_state_0014_post",
+      "features": {
+        "page_url": "https://example.com/page/14",
+        "element_count": 9
+      }
+    },
+    "success": false,
+    "error_delta": "表单数据验证失败",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "submit_invalid",
+      "error_type": "表单数据验证失败"
+    }
+  },
+  {
+    "log_id": "d2fb5533-70a5-454c-8a7f-8e241390671a",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0015_pre",
+      "features": {
+        "page_url": "https://example.com/page/15",
+        "element_count": 10
+      }
+    },
+    "action": {
+      "action_id": "aae9a23e-3838-4dac-8eec-7e615b988d46",
+      "skill_name": "read_locked",
+      "parameters": {
+        "target": "element_15"
+      }
+    },
+    "expected_outcome": "文件内容读取",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "文件被锁定",
+      "error": "文件正在被其他进程占用"
+    },
+    "post_state": {
+      "state_id": "exec_state_0015_post",
+      "features": {
+        "page_url": "https://example.com/page/15",
+        "element_count": 10
+      }
+    },
+    "success": false,
+    "error_delta": "文件正在被其他进程占用",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "read_locked",
+      "error_type": "文件正在被其他进程占用"
+    }
+  },
+  {
+    "log_id": "1f5277ae-9cc6-46a1-a731-0f1ee4192fd5",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0016_pre",
+      "features": {
+        "page_url": "https://example.com/page/16",
+        "element_count": 11
+      }
+    },
+    "action": {
+      "action_id": "6eb97ee4-b0ac-4818-993b-9b98f2a6b848",
+      "skill_name": "move_invalid",
+      "parameters": {
+        "target": "element_16"
+      }
+    },
+    "expected_outcome": "元素移动完成",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "目标位置无效",
+      "error": "目标位置超出容器范围"
+    },
+    "post_state": {
+      "state_id": "exec_state_0016_post",
+      "features": {
+        "page_url": "https://example.com/page/16",
+        "element_count": 11
+      }
+    },
+    "success": false,
+    "error_delta": "目标位置超出容器范围",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "move_invalid",
+      "error_type": "目标位置超出容器范围"
+    }
+  },
+  {
+    "log_id": "770ab0eb-35d5-4fab-b14f-a7e1622d0cb2",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0017_pre",
+      "features": {
+        "page_url": "https://example.com/page/17",
+        "element_count": 12
+      }
+    },
+    "action": {
+      "action_id": "d03f92a2-5cd0-4b0f-b1aa-aca1d5cbe27e",
+      "skill_name": "scroll_boundary",
+      "parameters": {
+        "target": "element_17"
+      }
+    },
+    "expected_outcome": "视图滚动完成",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "已达边界",
+      "error": "已到达滚动边界"
+    },
+    "post_state": {
+      "state_id": "exec_state_0017_post",
+      "features": {
+        "page_url": "https://example.com/page/17",
+        "element_count": 12
+      }
+    },
+    "success": false,
+    "error_delta": "已到达滚动边界",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "scroll_boundary",
+      "error_type": "已到达滚动边界"
+    }
+  },
+  {
+    "log_id": "14d69bdf-1994-4872-ab23-6178c0485a6a",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0018_pre",
+      "features": {
+        "page_url": "https://example.com/page/18",
+        "element_count": 13
+      }
+    },
+    "action": {
+      "action_id": "70b26a67-647c-489e-993d-8c0177bbc3e8",
+      "skill_name": "wait_expired",
+      "parameters": {
+        "target": "element_18"
+      }
+    },
+    "expected_outcome": "等待元素出现",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "等待超时",
+      "error": "超时时间内元素未出现"
+    },
+    "post_state": {
+      "state_id": "exec_state_0018_post",
+      "features": {
+        "page_url": "https://example.com/page/18",
+        "element_count": 13
+      }
+    },
+    "success": false,
+    "error_delta": "超时时间内元素未出现",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "wait_expired",
+      "error_type": "超时时间内元素未出现"
+    }
+  },
+  {
+    "log_id": "f6103d16-3ed2-4d52-813d-923e05b20437",
+    "timestamp": "2026-04-19T13:02:19.711984+00:00",
+    "pre_state": {
+      "state_id": "exec_state_0019_pre",
+      "features": {
+        "page_url": "https://example.com/page/19",
+        "element_count": 14
+      }
+    },
+    "action": {
+      "action_id": "7c5b8d36-2f6e-47f1-ad46-51f2f057bd43",
+      "skill_name": "parse_malformed",
+      "parameters": {
+        "target": "element_19"
+      }
+    },
+    "expected_outcome": "响应解析完成",
+    "actual_feedback": {
+      "status": "failure",
+      "details": "解析失败",
+      "error": "响应格式不符合JSON规范"
+    },
+    "post_state": {
+      "state_id": "exec_state_0019_post",
+      "features": {
+        "page_url": "https://example.com/page/19",
+        "element_count": 14
+      }
+    },
+    "success": false,
+    "error_delta": "响应格式不符合JSON规范",
+    "metadata": {
+      "sample_type": "failure",
+      "scenario": "parse_malformed",
+      "error_type": "响应格式不符合JSON规范"
+    }
+  }
+]

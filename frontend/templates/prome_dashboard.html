@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROME - 自主进化智能体系统</title>
+    <link rel="stylesheet" href="[[ url_for('static', filename='prome_style.css') ]]">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.3.4/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" :class="['app-container', themeClass]">
+        <!-- 侧边导航栏 -->
+        <aside :class="['sidebar', { collapsed: sidebarCollapsed }]">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🔥</span>
+                    <span v-if="!sidebarCollapsed" class="logo-text">PROME</span>
+                </div>
+                <button class="sidebar-toggle" @click="toggleSidebar">
+                    <i :class="sidebarCollapsed ? 'fas fa-chevron-right' : 'fas fa-chevron-left'"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div v-for="section in navSections" :key="section.title" class="nav-section">
+                    <div v-if="!sidebarCollapsed" class="nav-section-title">{{ section.title }}</div>
+                    <button 
+                        v-for="item in section.items" 
+                        :key="item.id"
+                        :class="['nav-item', { active: activeTab === item.id }]"
+                        @click="activeTab = item.id"
+                        :title="item.name">
+                        <i :class="item.icon"></i>
+                        <span v-if="!sidebarCollapsed">{{ item.name }}</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="nav-item" @click="showHelp = true" title="帮助">
+                    <i class="fas fa-question-circle"></i>
+                    <span v-if="!sidebarCollapsed">帮助</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 顶部标题栏 -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 class="page-title">{{ currentPageTitle }}</h2>
+                    <div class="breadcrumb">
+                        <span>PROME</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>{{ currentPageTitle }}</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div :class="['system-status-indicator', systemStatusClass]">
+                        <span class="status-dot"></span>
+                        <span class="status-text">{{ systemStatusText }}</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="action-btn" @click="refreshAll" title="刷新数据">
+                            <i class="fas fa-sync-alt" :class="{ 'fa-spin': isRefreshing }"></i>
+                        </button>
+                        <button class="action-btn" @click="toggleNotifications" title="通知">
+                            <i class="fas fa-bell"></i>
+                            <span v-if="unreadAlerts > 0" class="notification-badge">{{ unreadAlerts }}</span>
+                        </button>
+                        <button class="action-btn" @click="showSettings = true" title="设置">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 概览仪表板 -->
+                <div v-if="activeTab === 'overview'" class="tab-content">
+                    <div class="dashboard-grid">
+                        <!-- 系统状态卡片 -->
+                        <div class="status-card primary">
+                            <div class="status-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <div class="status-info">
+                                <div class="status-label">系统状态</div>
+                                <div class="status-value">{{ systemStatusText }}</div>
+                            </div>
+                            <div class="status-actions">
+                                <button v-if="!systemState.running" class="btn btn-success btn-sm" @click="startSystem">
+                                    <i class="fas fa-play"></i> 启动
+                                </button>
+                                <button v-else class="btn btn-danger btn-sm" @click="stopSystem">
+                                    <i class="fas fa-stop"></i> 停止
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 核心指标卡片 -->
+                        <div class="metric-card">
+                            <div class="metric-icon"><i class="fas fa-tasks"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ metrics.total_tasks_submitted }}</div>
+                                <div class="metric-label">提交任务</div>
+                            </div>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ metrics.total_tasks_completed }}</div>
+                                <div class="metric-label">完成任务</div>
+                            </div>
+                        </div>
+                        <div class="metric-card warning">
+                            <div class="metric-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ metrics.total_tasks_failed }}</div>
+                                <div class="metric-label">失败任务</div>
+                            </div>
+                        </div>
+                        <div class="metric-card info">
+                            <div class="metric-icon"><i class="fas fa-spinner"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ orchestratorStatus.active_tasks || 0 }}</div>
+                                <div class="metric-label">运行中</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 三环循环状态 -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-sync-alt"></i> 三环进化循环</h3>
+                            <button class="btn btn-primary btn-sm" @click="showThreeLoopModal = true">
+                                <i class="fas fa-play"></i> 运行任务
+                            </button>
+                        </div>
+                        <div class="three-loop-visualization">
+                            <div class="loop-container">
+                                <div :class="['loop-ring', 'outer', { active: currentPhase === 'outer' }]">
+                                    <div class="ring-label">Outer Loop</div>
+                                    <div class="ring-desc">启迪与进化</div>
+                                </div>
+                                <div :class="['loop-ring', 'middle', { active: currentPhase === 'middle' }]">
+                                    <div class="ring-label">Middle Loop</div>
+                                    <div class="ring-desc">思考与沉淀</div>
+                                </div>
+                                <div :class="['loop-ring', 'inner', { active: currentPhase === 'inner' }]">
+                                    <div class="ring-label">Inner Loop</div>
+                                    <div class="ring-desc">探索与执行</div>
+                                </div>
+                            </div>
+                            <div class="loop-stats">
+                                <div class="loop-stat">
+                                    <span class="stat-label">循环次数</span>
+                                    <span class="stat-value">{{ threeLoopStatus.cycle_count || 0 }}</span>
+                                </div>
+                                <div class="loop-stat">
+                                    <span class="stat-label">学习技能</span>
+                                    <span class="stat-value">{{ (threeLoopStatus.skills_learned || []).length }}</span>
+                                </div>
+                                <div class="loop-stat">
+                                    <span class="stat-label">生成假设</span>
+                                    <span class="stat-value">{{ systemState.hypotheses_generated || 0 }}</span>
+                                </div>
+                                <div class="loop-stat">
+                                    <span class="stat-label">遇到错误</span>
+                                    <span class="stat-value">{{ systemState.errors_encountered || 0 }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 图表区域 -->
+                    <div class="charts-row">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4><i class="fas fa-chart-line"></i> 任务吞吐量</h4>
+                                <span class="chart-badge">{{ metrics.throughput_per_minute?.toFixed(1) || 0 }} 任务/分钟</span>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="throughputChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4><i class="fas fa-chart-pie"></i> 任务状态分布</h4>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 系统资源 -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-server"></i> 系统资源</h3>
+                        </div>
+                        <div class="resources-grid">
+                            <div class="resource-item">
+                                <div class="resource-header">
+                                    <span class="resource-label">CPU 使用率</span>
+                                    <span class="resource-value">{{ resources.cpu?.percent?.toFixed(1) || 0 }}%</span>
+                                </div>
+                                <div class="resource-bar">
+                                    <div class="resource-fill cpu" :style="{ width: (resources.cpu?.percent || 0) + '%' }"></div>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <div class="resource-header">
+                                    <span class="resource-label">内存使用率</span>
+                                    <span class="resource-value">{{ resources.memory?.percent?.toFixed(1) || 0 }}%</span>
+                                </div>
+                                <div class="resource-bar">
+                                    <div class="resource-fill memory" :style="{ width: (resources.memory?.percent || 0) + '%' }"></div>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <div class="resource-header">
+                                    <span class="resource-label">磁盘使用率</span>
+                                    <span class="resource-value">{{ resources.disk?.percent?.toFixed(1) || 0 }}%</span>
+                                </div>
+                                <div class="resource-bar">
+                                    <div class="resource-fill disk" :style="{ width: (resources.disk?.percent || 0) + '%' }"></div>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <div class="resource-header">
+                                    <span class="resource-label">并发度</span>
+                                    <span class="resource-value">{{ orchestratorStatus.active_tasks || 0 }} / {{ config.max_concurrent_tasks }}</span>
+                                </div>
+                                <div class="resource-bar">
+                                    <div class="resource-fill concurrent" :style="{ width: concurrentPercent + '%' }"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 三环循环监控 -->
+                <div v-if="activeTab === 'threeloop'" class="tab-content">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-project-diagram"></i> 三环循环控制</h3>
+                        </div>
+                        <div class="threeloop-control">
+                            <div class="control-panel">
+                                <div class="form-group">
+                                    <label>任务目标</label>
+                                    <input type="text" v-model="threeLoopTask.goal" placeholder="输入任务目标">
+                                </div>
+                                <div class="form-group">
+                                    <label>任务类型</label>
+                                    <select v-model="threeLoopTask.task_type">
+                                        <option value="SORTING">排序任务</option>
+                                        <option value="NAVIGATION">导航任务</option>
+                                        <option value="ASSEMBLY">组装任务</option>
+                                        <option value="DATA_PROCESSING">数据处理</option>
+                                        <option value="OBJECT_MANIPULATION">物体操作</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>最大循环次数</label>
+                                        <input type="number" v-model="threeLoopTask.max_cycles" min="1" max="20">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>内循环最大迭代</label>
+                                        <input type="number" v-model="threeLoopTask.inner_iterations" min="1" max="20">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-block" @click="runThreeLoopTask" :disabled="isRunningThreeLoop">
+                                    <i class="fas fa-play"></i> {{ isRunningThreeLoop ? '运行中...' : '启动三环循环' }}
+                                </button>
+                            </div>
+                            
+                            <div class="loop-visualization">
+                                <div class="loop-diagram">
+                                    <div :class="['loop-node', 'inner', { active: currentPhase === 'inner' }]">
+                                        <div class="node-icon"><i class="fas fa-bolt"></i></div>
+                                        <div class="node-label">Inner Loop</div>
+                                        <div class="node-desc">秒级响应</div>
+                                        <div class="node-status">{{ loopStats.inner }}</div>
+                                    </div>
+                                    <div class="loop-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div :class="['loop-node', 'middle', { active: currentPhase === 'middle' }]">
+                                        <div class="node-icon"><i class="fas fa-brain"></i></div>
+                                        <div class="node-label">Middle Loop</div>
+                                        <div class="node-desc">分钟级反思</div>
+                                        <div class="node-status">{{ loopStats.middle }}</div>
+                                    </div>
+                                    <div class="loop-arrow"><i class="fas fa-arrow-right"></i></div>
+                                    <div :class="['loop-node', 'outer', { active: currentPhase === 'outer' }]">
+                                        <div class="node-icon"><i class="fas fa-rocket"></i></div>
+                                        <div class="node-label">Outer Loop</div>
+                                        <div class="node-desc">小时级跃迁</div>
+                                        <div class="node-status">{{ loopStats.outer }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 事件日志 -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-history"></i> 事件日志</h3>
+                            <button class="btn btn-secondary btn-sm" @click="refreshThreeLoopEvents">
+                                <i class="fas fa-sync-alt"></i> 刷新
+                            </button>
+                        </div>
+                        <div class="event-timeline">
+                            <div v-for="(event, index) in threeLoopEvents" :key="index" class="event-item">
+                                <div class="event-marker" :class="event.type"></div>
+                                <div class="event-content">
+                                    <div class="event-header">
+                                        <span class="event-type">{{ event.type }}</span>
+                                        <span class="event-time">{{ formatTime(event.timestamp) }}</span>
+                                    </div>
+                                    <div class="event-data">
+                                        <pre>{{ JSON.stringify(event.data, null, 2) }}</pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div v-if="threeLoopEvents.length === 0" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>暂无事件记录</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 任务管理 -->
+                <div v-if="activeTab === 'tasks'" class="tab-content">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <button class="btn btn-primary" @click="showSubmitModal = true">
+                                <i class="fas fa-plus"></i> 提交任务
+                            </button>
+                            <button class="btn btn-secondary" @click="refreshTasks">
+                                <i class="fas fa-sync-alt"></i> 刷新
+                            </button>
+                        </div>
+                        <div class="toolbar-right">
+                            <select v-model="taskFilter.status" class="form-select">
+                                <option value="">所有状态</option>
+                                <option value="pending">等待中</option>
+                                <option value="queued">已入队</option>
+                                <option value="running">运行中</option>
+                                <option value="completed">已完成</option>
+                                <option value="failed">已失败</option>
+                            </select>
+                            <select v-model="taskFilter.priority" class="form-select">
+                                <option value="">所有优先级</option>
+                                <option value="CRITICAL">紧急</option>
+                                <option value="HIGH">高</option>
+                                <option value="MEDIUM">中</option>
+                                <option value="LOW">低</option>
+                            </select>
+                            <input type="text" v-model="taskFilter.search" placeholder="搜索任务..." class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>任务ID</th>
+                                    <th>名称</th>
+                                    <th>状态</th>
+                                    <th>优先级</th>
+                                    <th>类型</th>
+                                    <th>创建时间</th>
+                                    <th>执行时间</th>
+                                    <th>重试</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="task in filteredTasks" :key="task.task_id">
+                                    <td class="task-id">{{ task.task_id.substring(0, 8) }}</td>
+                                    <td>{{ task.name }}</td>
+                                    <td>
+                                        <span :class="['status-badge', task.status]">
+                                            {{ getStatusText(task.status) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span :class="['priority-badge', task.priority.toLowerCase()]">
+                                            {{ task.priority }}
+                                        </span>
+                                    </td>
+                                    <td>{{ task.type }}</td>
+                                    <td>{{ formatTime(task.created_at) }}</td>
+                                    <td>{{ calculateExecutionTime(task) }}</td>
+                                    <td>{{ task.retry_count }}</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-icon btn-info" @click="viewTask(task)" title="查看">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button 
+                                                v-if="task.status === 'running' || task.status === 'queued'"
+                                                class="btn btn-icon btn-danger" 
+                                                @click="cancelTask(task.task_id)"
+                                                title="取消">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div v-if="filteredTasks.length === 0" class="empty-state">
+                            <i class="fas fa-tasks"></i>
+                            <p>暂无任务</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 记忆系统 -->
+                <div v-if="activeTab === 'memory'" class="tab-content">
+                    <div class="memory-tabs">
+                        <button :class="['memory-tab', { active: memoryTab === 'logs' }]" @click="memoryTab = 'logs'">
+                            <i class="fas fa-list"></i> 执行日志
+                        </button>
+                        <button :class="['memory-tab', { active: memoryTab === 'hypotheses' }]" @click="memoryTab = 'hypotheses'">
+                            <i class="fas fa-lightbulb"></i> 假设列表
+                        </button>
+                        <button :class="['memory-tab', { active: memoryTab === 'status' }]" @click="memoryTab = 'status'">
+                            <i class="fas fa-database"></i> 系统状态
+                        </button>
+                    </div>
+
+                    <!-- 执行日志 -->
+                    <div v-if="memoryTab === 'logs'" class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-list"></i> 执行日志</h3>
+                            <button class="btn btn-secondary btn-sm" @click="refreshMemoryLogs">
+                                <i class="fas fa-sync-alt"></i> 刷新
+                            </button>
+                        </div>
+                        <div class="log-list">
+                            <div v-for="log in memoryLogs" :key="log.log_id" class="log-item">
+                                <div :class="['log-status', log.success ? 'success' : 'failed']">
+                                    <i :class="log.success ? 'fas fa-check' : 'fas fa-times'"></i>
+                                </div>
+                                <div class="log-content">
+                                    <div class="log-action">{{ log.action }}</div>
+                                    <div class="log-time">{{ formatTime(log.timestamp) }}</div>
+                                    <div v-if="log.error" class="log-error">{{ log.error }}</div>
+                                </div>
+                            </div>
+                            <div v-if="memoryLogs.length === 0" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>暂无执行日志</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 假设列表 -->
+                    <div v-if="memoryTab === 'hypotheses'" class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-lightbulb"></i> 假设列表</h3>
+                            <select v-model="hypothesisFilter" class="form-select" @change="refreshHypotheses">
+                                <option value="">所有状态</option>
+                                <option value="PENDING">待验证</option>
+                                <option value="VALIDATED">已验证</option>
+                                <option value="REJECTED">已拒绝</option>
+                            </select>
+                        </div>
+                        <div class="hypothesis-list">
+                            <div v-for="h in hypotheses" :key="h.hypothesis_id" class="hypothesis-card">
+                                <div class="hypothesis-header">
+                                    <span :class="['hypothesis-status', h.status.toLowerCase()]">{{ h.status }}</span>
+                                    <span class="hypothesis-time">{{ formatTime(h.created_at) }}</span>
+                                </div>
+                                <div class="hypothesis-problem">{{ h.problem_statement }}</div>
+                                <div class="hypothesis-solution">{{ h.proposed_solution }}</div>
+                            </div>
+                            <div v-if="hypotheses.length === 0" class="empty-state">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>暂无假设</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 记忆系统状态 -->
+                    <div v-if="memoryTab === 'status'" class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-database"></i> 记忆系统状态</h3>
+                        </div>
+                        <div class="memory-status-grid">
+                            <div class="memory-component">
+                                <div class="component-icon"><i class="fas fa-memory"></i></div>
+                                <div class="component-info">
+                                    <div class="component-name">Context RAM</div>
+                                    <div class="component-desc">短期工作记忆</div>
+                                </div>
+                                <div class="component-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">{{ memoryStatus.context_ram?.log_count || 0 }}</span>
+                                        <span class="stat-label">日志</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value">{{ memoryStatus.context_ram?.hypothesis_count || 0 }}</span>
+                                        <span class="stat-label">假设</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="memory-component">
+                                <div class="component-icon"><i class="fas fa-vector-square"></i></div>
+                                <div class="component-info">
+                                    <div class="component-name">Vector DB</div>
+                                    <div class="component-desc">{{ memoryStatus.vector_db?.type || '未连接' }}</div>
+                                </div>
+                                <div class="component-status" :class="memoryStatus.vector_db?.available ? 'connected' : 'disconnected'">
+                                    {{ memoryStatus.vector_db?.available ? '已连接' : '未连接' }}
+                                </div>
+                            </div>
+                            <div class="memory-component">
+                                <div class="component-icon"><i class="fas fa-project-diagram"></i></div>
+                                <div class="component-info">
+                                    <div class="component-name">Graph DB</div>
+                                    <div class="component-desc">知识图谱</div>
+                                </div>
+                                <div class="component-status" :class="memoryStatus.graph_db?.available ? 'connected' : 'disconnected'">
+                                    {{ memoryStatus.graph_db?.available ? '已连接' : '未连接' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技能库 -->
+                <div v-if="activeTab === 'skills'" class="tab-content">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <h3><i class="fas fa-tools"></i> 已注册技能 ({{ skills.length }})</h3>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-primary" @click="showRegisterSkillModal = true">
+                                <i class="fas fa-plus"></i> 注册新技能
+                            </button>
+                            <button class="btn btn-secondary" @click="refreshSkills">
+                                <i class="fas fa-sync-alt"></i> 刷新
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div v-for="skill in skills" :key="skill.name" class="skill-card">
+                            <div class="skill-header">
+                                <div class="skill-icon"><i class="fas fa-cog"></i></div>
+                                <div class="skill-name">{{ skill.name }}</div>
+                            </div>
+                            <div class="skill-schema">
+                                <pre>{{ skill.schema || '暂无描述' }}</pre>
+                            </div>
+                        </div>
+                        <div v-if="skills.length === 0" class="empty-state wide">
+                            <i class="fas fa-tools"></i>
+                            <p>暂无注册技能</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 自主学习 -->
+                <div v-if="activeTab === 'learning'" class="tab-content">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-graduation-cap"></i> 自主学习中心</h3>
+                            <button class="btn btn-primary btn-sm" @click="fetchLearningStatus">
+                                <i class="fas fa-sync-alt" :class="{'fa-spin': isRefreshing}"></i> 刷新
+                            </button>
+                        </div>
+                        
+                        <div class="learning-sources">
+                            <div class="metric-card" v-for="(source, idx) in learningStatus.sources" :key="idx">
+                                <div class="metric-label">{{ idx }}</div>
+                                <div class="metric-value">{{ source.capabilities?.length || 0 }}</div>
+                                <div class="metric-sub">能力数</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-play-circle"></i> 发起学习</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>学习名称</label>
+                                <input v-model="newLearning.name" type="text" class="form-input" placeholder="如: 某游戏攻略" />
+                            </div>
+                            <div class="form-group">
+                                <label>学习类型</label>
+                                <select v-model="newLearning.type" class="form-input">
+                                    <option value="tutorial">教程学习</option>
+                                    <option value="guide">指南学习</option>
+                                    <option value="documentation">文档学习</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>源URL (可选)</label>
+                                <input v-model="newLearning.sourceUrl" type="text" class="form-input" placeholder="https://..." />
+                            </div>
+                            <div class="form-group">
+                                <label>本地路径 (可选)</label>
+                                <input v-model="newLearning.localPath" type="text" class="form-input" placeholder="C:\docs\guide.md" />
+                            </div>
+                            <div class="form-group">
+                                <label>最大页面数</label>
+                                <input v-model.number="newLearning.maxPages" type="number" class="form-input" min="1" max="50" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-primary" @click="startLearning" :disabled="isLearning">
+                                <i class="fas fa-play"></i> {{ isLearning ? '学习中...' : '开始学习' }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-list"></i> 学习历史</h3>
+                        </div>
+                        
+                        <div class="learning-history">
+                            <div v-if="learningHistory.length === 0" class="empty-state">
+                                <i class="fas fa-inbox fa-3x"></i>
+                                <p>暂无学习记录</p>
+                            </div>
+                            <div v-else class="history-list">
+                                <div v-for="(item, idx) in learningHistory" :key="idx" class="history-item" :class="item.status">
+                                    <div class="history-info">
+                                        <div class="history-name">{{ item.name }}</div>
+                                        <div class="history-meta">{{ item.time }}</div>
+                                    </div>
+                                    <div class="history-status">
+                                        <span class="status-badge" :class="item.status">{{ item.status }}</span>
+                                        <span v-if="item.skills" class="skills-count">{{ item.skills }} 技能</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 强化学习 -->
+                <div v-if="activeTab === 'rl'" class="tab-content">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-brain"></i> 强化学习模块</h3>
+                        </div>
+                        
+                        <div class="rl-metrics">
+                            <div class="metric-card">
+                                <div class="metric-label">总回合数</div>
+                                <div class="metric-value">{{ rlStatus.metrics?.total_episodes || 0 }}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">平均奖励</div>
+                                <div class="metric-value">{{ (rlStatus.metrics?.avg_reward || 0).toFixed(2) }}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">最大奖励</div>
+                                <div class="metric-value">{{ (rlStatus.metrics?.max_reward || 0).toFixed(2) }}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">探索率</div>
+                                <div class="metric-value">{{ ((rlStatus.metrics?.final_exploration_rate || 0) * 100).toFixed(1) }}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-card large">
+                            <div class="chart-header">
+                                <h4><i class="fas fa-chart-line"></i> 学习曲线</h4>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="rlLearningChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-terminal"></i> 可视化输出</h3>
+                        </div>
+                        <div class="visualization-output">
+                            <pre>{{ rlVisualization }}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LLM管理 -->
+                <div v-if="activeTab === 'llm'" class="tab-content">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3><i class="fas fa-robot"></i> LLM 配置</h3>
+                        </div>
+                        
+                        <div class="llm-status">
+                            <div class="status-item">
+                                <div class="status-label">状态</div>
+                                <div :class="['status-value', llmStatus.available ? 'connected' : 'disconnected']">
+                                    {{ llmStatus.available ? '可用' : '不可用' }}
+                                </div>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-label">模型</div>
+                                <div class="status-value">{{ llmStatus.model || '未配置' }}</div>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-label">缓存大小</div>
+                                <div class="status-value">{{ llmStatus.cache_stats?.size || 0 }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 性能分析 -->
+                <div v-if="activeTab === 'performance'" class="tab-content">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <h3><i class="fas fa-tachometer-alt"></i> 性能分析</h3>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-primary" @click="runBenchmark">
+                                <i class="fas fa-play"></i> 运行性能测试
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="performance-metrics">
+                        <div class="metric-card">
+                            <div class="metric-icon"><i class="fas fa-clock"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ metrics.avg_wait_time?.toFixed(3) || 0 }}s</div>
+                                <div class="metric-label">平均等待时间</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon"><i class="fas fa-hourglass-half"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ metrics.avg_execution_time?.toFixed(3) || 0 }}s</div>
+                                <div class="metric-label">平均执行时间</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ (metrics.throughput_per_minute || 0).toFixed(2) }}</div>
+                                <div class="metric-label">吞吐量 (任务/分钟)</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon"><i class="fas fa-percentage"></i></div>
+                            <div class="metric-content">
+                                <div class="metric-value">{{ ((metrics.success_rate || 0) * 100).toFixed(1) }}%</div>
+                                <div class="metric-label">成功率</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-config" v-if="showBenchmarkConfig">
+                        <div class="form-group">
+                            <label>任务数量</label>
+                            <input type="number" v-model="benchmarkTasks" min="1" max="1000">
+                        </div>
+                        <button class="btn btn-primary" @click="startBenchmark">开始测试</button>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-card large">
+                            <div class="chart-header">
+                                <h4><i class="fas fa-chart-area"></i> 实时性能监控</h4>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="realtimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 告警日志 -->
+                <div v-if="activeTab === 'alerts'" class="tab-content">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <h3><i class="fas fa-bell"></i> 告警日志</h3>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-danger" @click="clearAlerts">
+                                <i class="fas fa-trash"></i> 清除所有
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="alerts-list">
+                        <div v-for="(alert, index) in alerts" :key="index" :class="['alert-item', alert.type]">
+                            <div class="alert-icon">
+                                <i :class="alert.type === 'error' ? 'fas fa-times-circle' : alert.type === 'warning' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle'"></i>
+                            </div>
+                            <div class="alert-content">
+                                <div class="alert-message">{{ alert.message }}</div>
+                                <div class="alert-time">{{ formatTime(alert.timestamp) }}</div>
+                            </div>
+                        </div>
+                        <div v-if="alerts.length === 0" class="empty-state">
+                            <i class="fas fa-check-circle"></i>
+                            <p>暂无告警</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 系统设置 -->
+                <div v-if="activeTab === 'settings'" class="tab-content">
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-sliders-h"></i> 系统配置</h3>
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <label>最大并发任务数</label>
+                                    <input type="number" v-model="config.max_concurrent_tasks" min="1" max="100">
+                                </div>
+                                <div class="setting-item">
+                                    <label>默认超时时间 (秒)</label>
+                                    <input type="number" v-model="config.default_timeout" min="10" max="3600">
+                                </div>
+                                <div class="setting-item">
+                                    <label>最大循环次数</label>
+                                    <input type="number" v-model="config.max_loop_cycles" min="1" max="20">
+                                </div>
+                                <div class="setting-item">
+                                    <label>内循环最大迭代</label>
+                                    <input type="number" v-model="config.inner_max_iterations" min="1" max="20">
+                                </div>
+                            </div>
+                            <div class="settings-toggles">
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="config.enable_priority_queue">
+                                    <span class="toggle-label">启用优先级队列</span>
+                                </label>
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="config.enable_dependency_resolution">
+                                    <span class="toggle-label">启用依赖解析</span>
+                                </label>
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="config.enable_auto_retry">
+                                    <span class="toggle-label">启用自动重试</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3><i class="fas fa-palette"></i> 用户偏好</h3>
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <label>界面主题</label>
+                                    <select v-model="preferences.theme">
+                                        <option value="dark">深色主题</option>
+                                        <option value="light">浅色主题</option>
+                                        <option value="auto">跟随系统</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>刷新间隔 (秒)</label>
+                                    <input type="number" v-model="preferences.refresh_interval" min="1" max="60">
+                                </div>
+                                <div class="setting-item">
+                                    <label>语言</label>
+                                    <select v-model="preferences.language">
+                                        <option value="zh-CN">简体中文</option>
+                                        <option value="en-US">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="settings-toggles">
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="preferences.notifications">
+                                    <span class="toggle-label">启用通知</span>
+                                </label>
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="preferences.chart_animation">
+                                    <span class="toggle-label">图表动画</span>
+                                </label>
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="preferences.compact_mode">
+                                    <span class="toggle-label">紧凑模式</span>
+                                </label>
+                                <label class="toggle-item">
+                                    <input type="checkbox" v-model="preferences.show_tips">
+                                    <span class="toggle-label">显示提示</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button class="btn btn-secondary" @click="resetSettings">恢复默认</button>
+                            <button class="btn btn-primary" @click="saveSettings">保存设置</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 提交任务模态框 -->
+        <div v-if="showSubmitModal" class="modal-overlay" @click.self="showSubmitModal = false">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-plus-circle"></i> 提交新任务</h3>
+                    <button class="modal-close" @click="showSubmitModal = false">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>任务名称</label>
+                        <input type="text" v-model="newTask.name" placeholder="输入任务名称" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>任务类型</label>
+                            <select v-model="newTask.task_type" class="form-select">
+                                <option value="COMPUTE">计算密集型</option>
+                                <option value="IO_BOUND">IO密集型</option>
+                                <option value="LLM_CALL">LLM调用</option>
+                                <option value="MEMORY_OPERATION">内存操作</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>优先级</label>
+                            <select v-model="newTask.priority" class="form-select">
+                                <option value="CRITICAL">紧急</option>
+                                <option value="HIGH">高</option>
+                                <option value="MEDIUM">中</option>
+                                <option value="LOW">低</option>
+                                <option value="BACKGROUND">后台</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>超时时间 (秒)</label>
+                            <input type="number" v-model="newTask.timeout" min="1" max="3600" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>最大重试次数</label>
+                            <input type="number" v-model="newTask.retry_policy.max_retries" min="0" max="10" class="form-input">
+                        </div>
+                    </div>
+                    <label class="toggle-item">
+                        <input type="checkbox" v-model="newTask.retry_policy.exponential_backoff">
+                        <span class="toggle-label">使用指数退避</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @click="showSubmitModal = false">取消</button>
+                    <button class="btn btn-primary" @click="submitTask">提交</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 三环任务模态框 -->
+        <div v-if="showThreeLoopModal" class="modal-overlay" @click.self="showThreeLoopModal = false">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-project-diagram"></i> 运行三环循环任务</h3>
+                    <button class="modal-close" @click="showThreeLoopModal = false">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>任务目标</label>
+                        <input type="text" v-model="threeLoopTask.goal" placeholder="输入任务目标" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>任务类型</label>
+                        <select v-model="threeLoopTask.task_type" class="form-select">
+                            <option value="SORTING">排序任务</option>
+                            <option value="NAVIGATION">导航任务</option>
+                            <option value="ASSEMBLY">组装任务</option>
+                            <option value="DATA_PROCESSING">数据处理</option>
+                            <option value="OBJECT_MANIPULATION">物体操作</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @click="showThreeLoopModal = false">取消</button>
+                    <button class="btn btn-primary" @click="runThreeLoopTaskFromModal">运行</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 注册技能模态框 -->
+        <div v-if="showRegisterSkillModal" class="modal-overlay" @click.self="showRegisterSkillModal = false">
+            <div class="modal large">
+                <div class="modal-header">
+                    <h3><i class="fas fa-code"></i> 注册新技能</h3>
+                    <button class="modal-close" @click="showRegisterSkillModal = false">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>技能名称</label>
+                        <input type="text" v-model="newSkill.name" placeholder="输入技能名称" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>技能代码</label>
+                        <textarea v-model="newSkill.code" placeholder="输入Python代码" class="form-textarea" rows="10"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Schema描述</label>
+                        <textarea v-model="newSkill.schema" placeholder="输入技能描述" class="form-textarea" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @click="showRegisterSkillModal = false">取消</button>
+                    <button class="btn btn-primary" @click="registerSkill">注册</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 任务详情模态框 -->
+        <div v-if="showTaskDetail" class="modal-overlay" @click.self="showTaskDetail = false">
+            <div class="modal large">
+                <div class="modal-header">
+                    <h3><i class="fas fa-info-circle"></i> 任务详情</h3>
+                    <button class="modal-close" @click="showTaskDetail = false">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">任务ID</div>
+                            <div class="detail-value">{{ selectedTask.task_id }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">名称</div>
+                            <div class="detail-value">{{ selectedTask.name }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">状态</div>
+                            <div class="detail-value">
+                                <span :class="['status-badge', selectedTask.status]">
+                                    {{ getStatusText(selectedTask.status) }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">优先级</div>
+                            <div class="detail-value">{{ selectedTask.priority }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">创建时间</div>
+                            <div class="detail-value">{{ formatTime(selectedTask.created_at) }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">开始时间</div>
+                            <div class="detail-value">{{ formatTime(selectedTask.started_at) }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">完成时间</div>
+                            <div class="detail-value">{{ formatTime(selectedTask.completed_at) }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">重试次数</div>
+                            <div class="detail-value">{{ selectedTask.retry_count }}</div>
+                        </div>
+                    </div>
+                    <div v-if="selectedTask.error" class="error-section">
+                        <h4>错误信息</h4>
+                        <pre>{{ selectedTask.error }}</pre>
+                    </div>
+                    <div v-if="selectedTask.result" class="result-section">
+                        <h4>执行结果</h4>
+                        <pre>{{ JSON.stringify(selectedTask.result, null, 2) }}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置面板 -->
+        <div v-if="showSettings" class="settings-panel-overlay" @click.self="showSettings = false">
+            <div class="settings-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-cog"></i> 快捷设置</h3>
+                    <button class="btn btn-icon" @click="showSettings = false">&times;</button>
+                </div>
+                <div class="panel-body">
+                    <div class="quick-setting">
+                        <label>主题</label>
+                        <select v-model="preferences.theme" class="form-select">
+                            <option value="dark">深色</option>
+                            <option value="light">浅色</option>
+                        </select>
+                    </div>
+                    <div class="quick-setting">
+                        <label>刷新间隔</label>
+                        <input type="number" v-model="preferences.refresh_interval" min="1" max="60" class="form-input">
+                    </div>
+                    <label class="toggle-item">
+                        <input type="checkbox" v-model="preferences.notifications">
+                        <span class="toggle-label">启用通知</span>
+                    </label>
+                </div>
+                <div class="panel-footer">
+                    <button class="btn btn-primary btn-block" @click="saveSettings">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 帮助模态框 -->
+        <div v-if="showHelp" class="modal-overlay" @click.self="showHelp = false">
+            <div class="modal large">
+                <div class="modal-header">
+                    <h3><i class="fas fa-question-circle"></i> 帮助文档</h3>
+                    <button class="modal-close" @click="showHelp = false">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4>系统概述</h4>
+                            <p>燧者（Prome）是一个具备自主进化能力的智能体架构，通过三大核心基础模块和三层进化闭环，实现智能体的持续学习和自我提升。</p>
+                        </div>
+                        <div class="help-section">
+                            <h4>核心模块</h4>
+                            <ul>
+                                <li><strong>记忆与知识中枢</strong>：短期工作记忆、向量数据库、知识图谱</li>
+                                <li><strong>动作技能库</strong>：支持动态注册和执行技能</li>
+                                <li><strong>数字孪生沙盒</strong>：虚拟环境，用于无损高频试错</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4>三环进化闭环</h4>
+                            <ul>
+                                <li><strong>Inner Loop</strong>：秒级响应，探索与执行</li>
+                                <li><strong>Middle Loop</strong>：分钟级反思，思考与沉淀</li>
+                                <li><strong>Outer Loop</strong>：小时/天级跃迁，启迪与进化</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4>快捷键</h4>
+                            <ul>
+                                <li><kbd>Ctrl+S</kbd> 保存设置</li>
+                                <li><kbd>Ctrl+R</kbd> 刷新数据</li>
+                                <li><kbd>Esc</kbd> 关闭模态框</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通知面板 -->
+        <div v-if="showNotifications" class="notifications-panel">
+            <div class="panel-header">
+                <h4><i class="fas fa-bell"></i> 通知</h4>
+                <button class="btn btn-sm" @click="clearAlerts">清除全部</button>
+            </div>
+            <div class="notifications-list">
+                <div v-for="(alert, index) in recentAlerts" :key="index" :class="['notification-item', alert.type]">
+                    <div class="notification-icon">
+                        <i :class="alert.type === 'error' ? 'fas fa-times-circle' : alert.type === 'warning' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle'"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-message">{{ alert.message }}</div>
+                        <div class="notification-time">{{ formatTime(alert.timestamp) }}</div>
+                    </div>
+                </div>
+                <div v-if="alerts.length === 0" class="empty-state">
+                    <p>暂无通知</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast通知 -->
+        <div class="toast-container">
+            <div v-for="(toast, index) in toasts" :key="index" :class="['toast', toast.type]">
+                <i :class="toast.type === 'success' ? 'fas fa-check-circle' : toast.type === 'error' ? 'fas fa-times-circle' : 'fas fa-info-circle'"></i>
+                <span>{{ toast.message }}</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="[[ url_for('static', filename='prome_app.js') ]]"></script>
+</body>
+</html>

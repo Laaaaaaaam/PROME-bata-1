@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "prome"
+version = "0.1.0"
+description = "Intelligent agent system with memory, skills, and sandbox capabilities"
+authors = ["霖二 <2667605815@qq.com>"]
+packages = [
+    { include = "prome", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+pyyaml = "^6.0"
+python-dotenv = "^1.0.0"
+typer = "^0.9.0"
+rich = "^13.0.0"
+requests = "^2.28.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

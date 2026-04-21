@@ -1,0 +1,5 @@
+path: E:\PROME\data\yolo\datasets\empty_ds_d8083340
+train: images
+val: images
+nc: 3
+names: ['a', 'b', 'c']

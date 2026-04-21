@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-04-10T18:24:25.299976",
+  "duration_seconds": 26.294543,
+  "summary": {
+    "total": 9,
+    "passed": 8,
+    "failed": 1,
+    "pass_rate": 88.88888888888889,
+    "defects": 1
+  },
+  "results": {
+    "UT-001": {
+      "status": "PASS",
+      "message": "优先级队列工作正常"
+    },
+    "UT-002": {
+      "status": "PASS",
+      "message": "依赖解析器工作正常"
+    },
+    "UT-003": {
+      "status": "PASS",
+      "message": "资源池单例模式正常"
+    },
+    "UT-004": {
+      "status": "PASS",
+      "message": "指标收集器工作正常"
+    },
+    "IT-001": {
+      "status": "PASS",
+      "message": "编排器创建正常"
+    },
+    "IT-002": {
+      "status": "FAIL",
+      "error": "等待任务结果超时: 6562b8d2-8955-46c9-958e-266484cc0be6"
+    },
+    "PERF-001": {
+      "status": "PASS",
+      "message": "平均提交时间: 0.00ms"
+    },
+    "EC-001": {
+      "status": "PASS",
+      "message": "队列满处理正常"
+    },
+    "EC-002": {
+      "status": "PASS",
+      "message": "任务失败处理正常"
+    }
+  },
+  "defects": [
+    {
+      "test_id": "IT-002",
+      "error": "等待任务结果超时: 6562b8d2-8955-46c9-958e-266484cc0be6"
+    }
+  ]
+}

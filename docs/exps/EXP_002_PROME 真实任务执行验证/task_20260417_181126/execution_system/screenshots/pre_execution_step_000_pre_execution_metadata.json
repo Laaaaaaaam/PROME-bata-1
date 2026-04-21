@@ -1,0 +1,9 @@
+{
+  "description": "任务执行前截图",
+  "category": "pre_execution",
+  "screenshot_id": "step_000_pre_execution",
+  "screenshot_path": "e:\\PROME\\docs\\exps\\EXP_002_PROME 真实任务执行验证/task_20260417_181126/execution_system/screenshots/pre_execution_step_000_pre_execution.png",
+  "timing": "pre_execution",
+  "step_index": 0,
+  "timestamp": "2026-04-17T18:11:26.441197"
+}

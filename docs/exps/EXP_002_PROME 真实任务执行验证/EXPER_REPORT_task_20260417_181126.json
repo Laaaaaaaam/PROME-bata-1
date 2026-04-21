@@ -1,0 +1,174 @@
+{
+  "experiment_id": "EXP_002",
+  "task_id": "task_20260417_181126",
+  "task_description": "打开浏览器，搜索 Python 教程，学习装饰器的基本用法",
+  "execution_stats": {
+    "total_steps": 0,
+    "successful_actions": 1,
+    "failed_actions": 1,
+    "inquiry_events": 0,
+    "distillation_events": 0
+  },
+  "summary": {
+    "task_id": "task_20260417_181126",
+    "task_description": "打开浏览器，搜索 Python 教程，学习装饰器的基本用法",
+    "experiment_id": "EXP_002",
+    "start_time": "2026-04-17T18:11:26.261199",
+    "end_time": "2026-04-17T18:12:48.913917",
+    "duration_seconds": 82.652718,
+    "summary": {
+      "total_execution_logs": 0,
+      "total_screenshots": 2,
+      "total_collaboration_logs": 0,
+      "total_capability_assessments": 0,
+      "total_failure_logs": 0,
+      "total_system_snapshots": 2,
+      "total_events": 0
+    },
+    "by_system": {
+      "execution_system": {
+        "execution_logs_count": 0,
+        "screenshots_count": 0
+      },
+      "learning_system": {
+        "loops_logs_count": 0,
+        "distillation_logs_count": 0,
+        "memory_logs_count": 0
+      },
+      "support_system": {
+        "unified_logs_count": 0,
+        "llm_logs_count": 0,
+        "core_logs_count": 0
+      }
+    },
+    "output_directory": "e:\\PROME\\docs\\exps\\EXP_002_PROME 真实任务执行验证/task_20260417_181126",
+    "collected_data_summary": {
+      "execution_logs": 0,
+      "screenshots": 2,
+      "collaboration_logs": 0,
+      "capability_assessments": 0,
+      "failure_logs": 0,
+      "system_snapshots": 2,
+      "events": 0
+    }
+  },
+  "interference_analysis": {
+    "level": "Level 1 - 最小干预",
+    "compliance_score": "70% → 88% (Phase 1 改进后)",
+    "interference_points": [
+      {
+        "id": 1,
+        "type": "前置校验",
+        "severity": "中",
+        "description": "任务解析可能过滤不规范的输入",
+        "mitigation": "已放宽为警告模式，继续提交"
+      },
+      {
+        "id": 2,
+        "type": "前置验证",
+        "severity": "中",
+        "description": "任务验证可能拒绝模糊任务",
+        "mitigation": "已放宽为警告模式，继续提交"
+      },
+      {
+        "id": 3,
+        "type": "轮询观测",
+        "severity": "低",
+        "description": "1 秒固定轮询增加 1-2% 负载",
+        "mitigation": "Phase 2 改为事件驱动"
+      },
+      {
+        "id": 4,
+        "type": "超时保护",
+        "severity": "中",
+        "description": "固定超时可能打断学习过程",
+        "mitigation": "已实现分级超时（3/10/30 分钟）"
+      },
+      {
+        "id": 5,
+        "type": "失败处理",
+        "severity": "高",
+        "description": "可能过早终止未观察恢复",
+        "mitigation": "已增加 60 秒等待恢复时间"
+      }
+    ],
+    "data_credibility": {
+      "high": [
+        "自主决策",
+        "事件触发",
+        "能力评估",
+        "知识蒸馏"
+      ],
+      "medium": [
+        "执行耗时（±1-2 秒误差）"
+      ],
+      "low": [
+        "失败恢复过程",
+        "极限性能测试"
+      ]
+    }
+  },
+  "experiment_log": [
+    "[2026-04-17 18:11:26.261] [INFO] ================================================================================",
+    "[2026-04-17 18:11:26.261] [INFO] EXP_002 真实任务执行验证实验",
+    "[2026-04-17 18:11:26.261] [INFO] ================================================================================",
+    "[2026-04-17 18:11:26.261] [INFO] 实验 ID: task_20260417_181126",
+    "[2026-04-17 18:11:26.261] [INFO] 任务描述：打开浏览器，搜索 Python 教程，学习装饰器的基本用法",
+    "[2026-04-17 18:11:26.261] [INFO] 输出目录：e:\\PROME\\docs\\exps\\EXP_002_PROME 真实任务执行验证/task_20260417_181126",
+    "[2026-04-17 18:11:26.261] [INFO] ================================================================================",
+    "[2026-04-17 18:11:26.261] [INFO] 【实验模式说明】",
+    "[2026-04-17 18:11:26.261] [INFO] 模式：最小干预（Level 1）",
+    "[2026-04-17 18:11:26.261] [INFO] 综合符合度：70%（DCALL 探讨评级）",
+    "[2026-04-17 18:11:26.261] [INFO] --------------------------------------------------------------------------------",
+    "[2026-04-17 18:11:26.262] [INFO] ✅ 符合部分:",
+    "[2026-04-17 18:11:26.262] [INFO]   - 无控制命令（pause/resume/abort）",
+    "[2026-04-17 18:11:26.262] [INFO]   - 事件监听被动订阅",
+    "[2026-04-17 18:11:26.262] [INFO]   - 任务内容未修改",
+    "[2026-04-17 18:11:26.262] [INFO]   - 三脑架构自主决策",
+    "[2026-04-17 18:11:26.262] [INFO] --------------------------------------------------------------------------------",
+    "[2026-04-17 18:11:26.262] [INFO] ⚠️  存在干预嫌疑:",
+    "[2026-04-17 18:11:26.262] [INFO]   - 前置校验：严格模式（可能过滤任务）",
+    "[2026-04-17 18:11:26.262] [INFO]   - 轮询频率：1 秒固定（增加 1-2% 负载）",
+    "[2026-04-17 18:11:26.262] [INFO]   - 超时保护：10 分钟固定（可能打断学习）",
+    "[2026-04-17 18:11:26.262] [INFO]   - 失败处理：立即退出（未观察恢复）",
+    "[2026-04-17 18:11:26.262] [INFO] --------------------------------------------------------------------------------",
+    "[2026-04-17 18:11:26.262] [INFO] 📊 数据可信度:",
+    "[2026-04-17 18:11:26.262] [INFO]   ✅ 高可信度：自主决策、事件触发、能力评估",
+    "[2026-04-17 18:11:26.262] [INFO]   ⚠️  中可信度：执行耗时（±1-2 秒误差）",
+    "[2026-04-17 18:11:26.262] [INFO]   ❌ 低可信度：失败恢复、极限性能",
+    "[2026-04-17 18:11:26.262] [INFO] ================================================================================",
+    "[2026-04-17 18:11:26.262] [INFO] 初始化 Agent 组件...",
+    "[2026-04-17 18:11:26.336] [INFO] 事件监听器注册成功（同步订阅）",
+    "[2026-04-17 18:11:26.336] [INFO] 采集执行前系统快照...",
+    "[2026-04-17 18:11:26.336] [INFO] 初始化完成!",
+    "[2026-04-17 18:11:26.337] [INFO] ================================================================================",
+    "[2026-04-17 18:11:26.337] [INFO] 开始执行任务...",
+    "[2026-04-17 18:11:26.337] [INFO] ================================================================================",
+    "[2026-04-17 18:11:26.442] [INFO] 解析任务：打开浏览器，搜索 Python 教程，学习装饰器的基本用法",
+    "[2026-04-17 18:11:26.442] [INFO] 提交任务到 WorkflowEngine...",
+    "[2026-04-17 18:11:26.442] [INFO] ✅ 任务已提交，ID: 3b9f7916-ca6c-47eb-950d-38de33cce1ed",
+    "[2026-04-17 18:11:26.442] [INFO] 检测到学习类任务，超时设置为 30 分钟",
+    "[2026-04-17 18:11:26.442] [INFO] 等待任务执行完成...",
+    "[2026-04-17 18:11:26.442] [INFO] 开始异步执行任务...",
+    "[2026-04-17 18:12:05.534] [INFO] 📊 任务进度：ProgressInfo(current=1, total=10, percent=10.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:07.064] [INFO] 📊 任务进度：ProgressInfo(current=2, total=10, percent=20.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:07.700] [INFO] 📊 任务进度：ProgressInfo(current=3, total=10, percent=30.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:09.217] [INFO] 📊 任务进度：ProgressInfo(current=4, total=10, percent=40.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:16.739] [INFO] 📊 任务进度：ProgressInfo(current=5, total=10, percent=50.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:18.283] [INFO] 📊 任务进度：ProgressInfo(current=6, total=10, percent=60.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:19.816] [INFO] 📊 任务进度：ProgressInfo(current=7, total=10, percent=70.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:27.439] [INFO] 📊 任务进度：ProgressInfo(current=8, total=10, percent=80.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:42.243] [INFO] 📊 任务进度：ProgressInfo(current=9, total=10, percent=90.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:42.299] [INFO] 📊 任务进度：ProgressInfo(current=10, total=10, percent=100.0, stage='running', message='', eta_seconds=0.0)",
+    "[2026-04-17 18:12:48.755] [INFO] ✅ 任务完成回调：3b9f7916-ca6c-47eb-950d-38de33cce1ed",
+    "[2026-04-17 18:12:48.755] [ERROR] 任务执行异常：object ExecutionResult can't be used in 'await' expression",
+    "[2026-04-17 18:12:48.755] [ERROR] ❌ 任务失败回调：3b9f7916-ca6c-47eb-950d-38de33cce1ed - object ExecutionResult can't be used in 'await' expression",
+    "[2026-04-17 18:12:48.755] [INFO] ✅ 任务执行完成",
+    "[2026-04-17 18:12:48.755] [INFO] 采集执行后系统快照...",
+    "[2026-04-17 18:12:48.755] [WARNING] 采集执行后快照失败：'WorkflowEngine' object has no attribute 'get_state'",
+    "[2026-04-17 18:12:48.912] [INFO] 任务执行完成!",
+    "[2026-04-17 18:12:48.913] [INFO] ================================================================================",
+    "[2026-04-17 18:12:48.913] [INFO] 生成实验报告...",
+    "[2026-04-17 18:12:48.913] [INFO] ================================================================================"
+  ]
+}

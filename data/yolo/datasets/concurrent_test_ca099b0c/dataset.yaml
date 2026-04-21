@@ -1,0 +1,5 @@
+path: E:\PROME\data\yolo\datasets\concurrent_test_ca099b0c
+train: images
+val: images
+nc: 1
+names: ['a']

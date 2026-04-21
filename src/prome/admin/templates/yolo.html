@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>YOLO Studio - PROME Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/yolo.css">
+</head>
+<body>
+    <h1>YOLO Studio</h1>
+    <nav>
+        <a href="/admin"><button>Admin Home</button></a>
+    </nav>
+    <div class="yolo-container">
+        <aside class="sidebar">
+            <h3>Datasets</h3>
+            <form id="create-ds-form" method="post" action="/admin/yolo/dataset">
+                <input type="text" name="name" placeholder="Dataset name (e.g., slay_cards)" required>
+                <input type="text" name="classes" placeholder="Classes (e.g., card,button,enemy)" required>
+                <button type="submit">Create Dataset</button>
+            </form>
+            <div id="dataset-list">
+                {% for d in datasets %}
+                <div class="dataset-item" data-name="{{ d.name }}" onclick="loadDataset('{{ d.name }}')">
+                    <strong>{{ d.name }}</strong>
+                    <span class="ds-info">{{ d.image_count }} images, {{ d.classes|length }} classes</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div id="image-list" style="display:none; margin-top:20px;">
+                <h4>Images</h4>
+                <div id="image-grid"></div>
+                <div id="pagination"></div>
+            </div>
+            <div id="training-section" style="margin-top:20px; padding-top:20px; border-top:1px solid #ddd;">
+                <h3>Training</h3>
+                <div id="train-controls">
+                    <label>Epochs: <input type="number" id="train-epochs" value="50" min="1" max="500"></label>
+                    <label>Image Size: <input type="number" id="train-imgsz" value="640" min="32" max="1280"></label>
+                    <button id="trainBtn" onclick="startTraining()">Start Training</button>
+                    <button id="stopTrainBtn" onclick="stopTraining()" style="display:none; background:#dc3545;">Stop Training</button>
+                </div>
+                <div id="train-progress" style="display:none; margin-top:10px;">
+                    <label>Progress:</label>
+                    <progress id="trainProg" value="0" max="100" style="width:100%;"></progress>
+                    <span id="train-status">Ready</span>
+                </div>
+                <div id="train-result" style="display:none; margin-top:10px;">
+                    <span id="train-result-text"></span>
+                    <a id="download-model" style="display:none;" href="#" download>Download Model</a>
+                </div>
+            </div>
+            <div id="runs-section" style="margin-top:20px; padding-top:20px; border-top:1px solid #ddd;">
+                <h4>Training Runs</h4>
+                <div id="runs-list"></div>
+            </div>
+        </aside>
+        <main class="canvas-area">
+            <div class="toolbar">
+                <input type="file" id="uploader" accept="image/*" multiple>
+                <button onclick="uploadImages()">Upload Images</button>
+                <select id="class-select">
+                    <option value="0">Class 0</option>
+                </select>
+                <button onclick="saveBoxes()">Save Annotation</button>
+                <button onclick="clearBoxes()">Clear Boxes</button>
+                <button onclick="deleteSelected()">Delete Selected</button>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="canvas"></canvas>
+                <img id="preview-img" style="display:none">
+            </div>
+            <div id="box-list">
+                <h4>Bounding Boxes</h4>
+                <ul id="boxes-ul"></ul>
+            </div>
+        </main>
+    </div>
+    <script src="/static/yolo.js"></script>
+    <script>
+        var token = '{{ token }}';
+        var currentDataset = '';
+        var currentImage = '';
+        var boxes = [];
+        var classes = [];
+        var isDrawing = false;
+        var startX = 0;
+        var startY = 0;
+        var currentBox = null;
+        var selectedBoxIndex = -1;
+        var currentTaskId = null;
+        var trainEventSource = null;
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-04-11T19:15:51.850526",
+  "results": {
+    "basic": {
+      "avg_submit_time_ms": 0.0,
+      "max_submit_time_ms": 0.0,
+      "min_submit_time_ms": 0.0,
+      "status": "PASS"
+    },
+    "thread_pool": {
+      "avg_submit_time_ms": 0.040450096130371094,
+      "status": "PASS"
+    },
+    "orchestrator": {
+      "avg_submit_time_ms": 0.10089874267578125,
+      "status": "PASS"
+    }
+  },
+  "optimization_status": {
+    "queue_optimization": "完成",
+    "thread_pool_optimization": "完成",
+    "orchestrator_optimization": "完成"
+  }
+}

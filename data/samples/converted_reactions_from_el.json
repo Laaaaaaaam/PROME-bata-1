@@ -1,0 +1,542 @@
+[
+  {
+    "reaction_id": "e2908c4f-5fb6-4cd1-a64a-fee1dacb653b",
+    "action_id": "2d2a2f97-ba81-44e5-85bb-b2fe1bdac485",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0000_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0000_pre",
+        "features": {
+          "page_url": "https://example.com/page/0",
+          "element_count": 11
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "801711c1-c9a0-4663-869b-78fcecb6637b",
+    "action_id": "0bd87838-8602-4b5e-8bef-4a92d067a125",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0001_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0001_pre",
+        "features": {
+          "page_url": "https://example.com/page/1",
+          "element_count": 12
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "ef2c2ae9-fed8-4cd9-95e1-389c2aa3aa0e",
+    "action_id": "aff92e24-1eda-42a7-876a-d1bc131af38f",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0002_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0002_pre",
+        "features": {
+          "page_url": "https://example.com/page/2",
+          "element_count": 13
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "ebfaefd9-953d-4c3c-9d26-fab433526ede",
+    "action_id": "cdc497b4-93c7-4795-a5eb-41347080d219",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0003_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0003_pre",
+        "features": {
+          "page_url": "https://example.com/page/3",
+          "element_count": 14
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "8eb7385a-cba3-4126-8e4a-9ae1351380b0",
+    "action_id": "c490eb41-7fee-4549-a1a3-6550fd2b4bdd",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0004_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0004_pre",
+        "features": {
+          "page_url": "https://example.com/page/4",
+          "element_count": 15
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "5912523f-3772-4669-ba58-6b1bac779f6a",
+    "action_id": "243eb0a3-4726-4366-b079-5cdabfc3d2c2",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0005_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0005_pre",
+        "features": {
+          "page_url": "https://example.com/page/5",
+          "element_count": 16
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "ff0d525e-c363-4628-b667-c0c85c012034",
+    "action_id": "d58db496-9428-4fc0-8941-9ffdea42eadc",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0006_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0006_pre",
+        "features": {
+          "page_url": "https://example.com/page/6",
+          "element_count": 17
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "b2ebad8f-0ac0-49fe-af2a-e80509eb2603",
+    "action_id": "f44d2e0e-11b2-4903-8896-24754ac14f7e",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0007_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0007_pre",
+        "features": {
+          "page_url": "https://example.com/page/7",
+          "element_count": 18
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "10b41c2e-009e-440d-ae42-08151c4a2a65",
+    "action_id": "df6640c8-3d35-415d-afa7-594da1789259",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0008_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0008_pre",
+        "features": {
+          "page_url": "https://example.com/page/8",
+          "element_count": 19
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "b589aa54-1bb2-4362-b12f-3e388df1d473",
+    "action_id": "c7f7de96-3858-462b-b4eb-ab46453d1b26",
+    "success": true,
+    "actual_observation": {
+      "state_id": "exec_state_0009_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0009_pre",
+        "features": {
+          "page_url": "https://example.com/page/9",
+          "element_count": 20
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": null,
+    "error_message": null,
+    "duration_ms": 0.0,
+    "reward": 0.5,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "2187ca1a-631c-452a-bf01-31446cb89f2d",
+    "action_id": "f56474b9-14d2-4514-b680-272b52bdae15",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0010_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0010_pre",
+        "features": {
+          "page_url": "https://example.com/page/10",
+          "element_count": 5
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "元素被其他层遮挡",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "31658568-6f4f-4a8e-9151-711c3740d01a",
+    "action_id": "7bf77242-7990-4e58-824e-c7009070d409",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0011_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0011_pre",
+        "features": {
+          "page_url": "https://example.com/page/11",
+          "element_count": 6
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "输入框处于禁用状态",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "4162bfc3-37f5-4347-92b3-3e157b8a3d4a",
+    "action_id": "05ac80ff-30ed-408d-8594-e1531f5896d2",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0012_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0012_pre",
+        "features": {
+          "page_url": "https://example.com/page/12",
+          "element_count": 7
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "目标页面不存在",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "7d669ec8-b37e-414d-875c-8a9cb5762058",
+    "action_id": "9e2dfd8b-1ee1-4d4b-963b-b3fc1dffef5d",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0013_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0013_pre",
+        "features": {
+          "page_url": "https://example.com/page/13",
+          "element_count": 8
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "下拉列表中无该选项",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "fa5f5c3f-bc28-445c-9ce8-df64d54fd7d2",
+    "action_id": "7a0764b5-41aa-4020-ba7f-03992d71be96",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0014_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0014_pre",
+        "features": {
+          "page_url": "https://example.com/page/14",
+          "element_count": 9
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "表单数据验证失败",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "9ac71aff-80e0-4d0a-8901-5490d5dac4a5",
+    "action_id": "aae9a23e-3838-4dac-8eec-7e615b988d46",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0015_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0015_pre",
+        "features": {
+          "page_url": "https://example.com/page/15",
+          "element_count": 10
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "文件正在被其他进程占用",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "7d92e0e9-11fa-4062-98f3-6785229d7b63",
+    "action_id": "6eb97ee4-b0ac-4818-993b-9b98f2a6b848",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0016_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0016_pre",
+        "features": {
+          "page_url": "https://example.com/page/16",
+          "element_count": 11
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "目标位置超出容器范围",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "444350df-a7de-4c1a-8e7f-75a3e6839ab6",
+    "action_id": "d03f92a2-5cd0-4b0f-b1aa-aca1d5cbe27e",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0017_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0017_pre",
+        "features": {
+          "page_url": "https://example.com/page/17",
+          "element_count": 12
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "已到达滚动边界",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "c063344e-74ea-4735-84f1-21e1d43be3ed",
+    "action_id": "70b26a67-647c-489e-993d-8c0177bbc3e8",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0018_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0018_pre",
+        "features": {
+          "page_url": "https://example.com/page/18",
+          "element_count": 13
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "超时时间内元素未出现",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  },
+  {
+    "reaction_id": "78ba5b9a-ef43-4cde-a117-4956a9bce748",
+    "action_id": "7c5b8d36-2f6e-47f1-ad46-51f2f057bd43",
+    "success": false,
+    "actual_observation": {
+      "state_id": "exec_state_0019_post",
+      "timestamp": 1776603831.34451,
+      "elements": [],
+      "raw_frame": null,
+      "context": {
+        "source": "ExecutionLog",
+        "pre_state_id": "exec_state_0019_pre",
+        "features": {
+          "page_url": "https://example.com/page/19",
+          "element_count": 14
+        }
+      },
+      "explored_ratio": 0.0
+    },
+    "error_type": "execution_error",
+    "error_message": "响应格式不符合JSON规范",
+    "duration_ms": 0.0,
+    "reward": -0.3,
+    "knowledge_hints": [
+      "[待设计] knowledge_hints需要从上下文推导"
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "experiment_phase": "phase1_knowledge_production",
+  "description": "阶段1：知识产出验证 - 验证蒸馏系统能否产出有意义的知识",
+  "llm_config": {
+    "model": "deepseek-v3-2-251201",
+    "temperature_l0_l1": 0.3,
+    "temperature_l1_l2": 0.2,
+    "max_retries": 3
+  },
+  "games": [
+    {
+      "id": "game_001",
+      "name": "杀戮尖塔2",
+      "search_keywords": [
+        "杀戮尖塔2 新手教程",
+        "Slay the Spire 2 beginner guide",
+        "杀戮尖塔2 卡组构建技巧"
+      ],
+      "category": "strategy_card",
+      "expected_knowledge_types": [
+        "卡组构建策略",
+        "路线选择原则",
+        "遗物/卡牌优先级",
+        "战斗中的决策时机"
+      ],
+      "pass_criteria": {
+        "min_l1_lessons": 3,
+        "min_meaningful": 2
+      },
+      "human_notes_template": "蒸馏是否提炼出了可复用的策略原则，而非仅复述具体卡牌名称"
+    },
+    {
+      "id": "game_002",
+      "name": "星露谷物语",
+      "search_keywords": [
+        "星露谷物语 春季攻略",
+        "Stardew Valley spring guide",
+        "星露谷物语 新手注意事项"
+      ],
+      "category": "simulation_planning",
+      "expected_knowledge_types": [
+        "时间管理策略",
+        "资源投入优先级",
+        "季节性活动规划",
+        "NPC 关系维护"
+      ],
+      "pass_criteria": {
+        "min_l1_lessons": 3,
+        "min_meaningful": 2
+      },
+      "human_notes_template": "蒸馏是否提炼出了规划类知识，如时间分配、资源优先级"
+    },
+    {
+      "id": "game_003",
+      "name": "饥荒",
+      "search_keywords": [
+        "饥荒 新手生存指南",
+        "Don't Starve survival tips",
+        "饥荒 季节应对策略"
+      ],
+      "category": "survival",
+      "expected_knowledge_types": [
+        "资源管理原则",
+        "危险规避策略",
+        "季节变化应对",
+        "基地建设优先级"
+      ],
+      "pass_criteria": {
+        "min_l1_lessons": 3,
+        "min_meaningful": 2
+      },
+      "human_notes_template": "蒸馏是否提炼出了生存类知识，如风险预判、资源储备"
+    },
+    {
+      "id": "game_004",
+      "name": "空洞骑士",
+      "search_keywords": [
+        "空洞骑士 新手入门",
+        "Hollow Knight beginner guide",
+        "空洞骑士 战斗技巧"
+      ],
+      "category": "action_exploration",
+      "expected_knowledge_types": [
+        "探索路线规划",
+        "Boss 战斗技巧",
+        "能力获取优先级",
+        "地图导航策略"
+      ],
+      "pass_criteria": {
+        "min_l1_lessons": 3,
+        "min_meaningful": 2
+      },
+      "human_notes_template": "蒸馏是否提炼出了动作探索类知识，如战斗节奏、探索顺序"
+    },
+    {
+      "id": "game_005",
+      "name": "我的世界",
+      "search_keywords": [
+        "我的世界 新手教程",
+        "Minecraft beginner survival guide",
+        "我的世界 第一天应该做什么"
+      ],
+      "category": "sandbox_building",
+      "expected_knowledge_types": [
+        "首日生存策略",
+        "资源采集优先级",
+        "基地建设流程",
+        "危险环境应对"
+      ],
+      "pass_criteria": {
+        "min_l1_lessons": 3,
+        "min_meaningful": 2
+      },
+      "human_notes_template": "蒸馏是否提炼出了建设类知识，如步骤顺序、资源规划"
+    }
+  ],
+  "global_pass_criteria": {
+    "total_games": 5,
+    "min_games_passed": 3,
+    "quality_check": "人工审查至少 3 个游戏的蒸馏产出，判定知识是否有意义"
+  }
+}

@@ -1,0 +1,385 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROME 管理后台</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="toast" class="toast" style="display:none"></div>
+    <h1>PROME 管理后台</h1>
+    <nav>
+        <button onclick="tab('roles')" class="nav-btn" data-tab="roles">模块角色</button>
+        <button onclick="tab('routes')" class="nav-btn" data-tab="routes">模型路由</button>
+        <button onclick="tab('keys')" class="nav-btn" data-tab="keys">密钥管理</button>
+        <button onclick="tab('launch')" class="nav-btn" data-tab="launch">任务启动</button>
+        <button onclick="tab('distill')" class="nav-btn" data-tab="distill">蒸馏控制</button>
+        <button onclick="tab('docs')" class="nav-btn" data-tab="docs">文档中心</button>
+    </nav>
+    <section id="roles">
+        <h2>模块角色</h2>
+        <table>
+            <thead><tr><th>模块</th><th>提供商</th><th>状态</th></tr></thead>
+            <tbody>
+            {% for r in roles %}
+            <tr>
+                <td>{{ r.module }}</td>
+                <td>{{ r.provider }}</td>
+                <td><span class="badge {{ 'badge-success' if r.enabled else 'badge-secondary' }}">{{ '启用' if r.enabled else '禁用' }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="empty-hint">暂无数据，请先配置模型路由</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    <section id="routes" style="display:none">
+        <h2>模型路由配置</h2>
+        <form method="post" action="/admin/routes" id="routesForm">
+            {% for rt in r %}
+            <div class="route-row">
+                <input type="hidden" name="module" value="{{ rt.module }}">
+                <span class="module-label">{{ rt.module }}</span>
+                <select name="provider">
+                    <optgroup label="国际云服务">
+                        <option value="openai" {% if rt.provider.value=='openai' %}selected{% endif %}>OpenAI</option>
+                        <option value="anthropic" {% if rt.provider.value=='anthropic' %}selected{% endif %}>Anthropic (Claude)</option>
+                        <option value="google" {% if rt.provider.value=='google' %}selected{% endif %}>Google (Gemini)</option>
+                        <option value="azure" {% if rt.provider.value=='azure' %}selected{% endif %}>Azure OpenAI</option>
+                        <option value="aws" {% if rt.provider.value=='aws' %}selected{% endif %}>AWS Bedrock</option>
+                        <option value="cohere" {% if rt.provider.value=='cohere' %}selected{% endif %}>Cohere</option>
+                        <option value="mistral" {% if rt.provider.value=='mistral' %}selected{% endif %}>Mistral AI</option>
+                        <option value="perplexity" {% if rt.provider.value=='perplexity' %}selected{% endif %}>Perplexity</option>
+                    </optgroup>
+                    <optgroup label="国内云服务">
+                        <option value="deepseek" {% if rt.provider.value=='deepseek' %}selected{% endif %}>DeepSeek (深度求索)</option>
+                        <option value="moonshot" {% if rt.provider.value=='moonshot' %}selected{% endif %}>Moonshot (月之暗面)</option>
+                        <option value="zhipu" {% if rt.provider.value=='zhipu' %}selected{% endif %}>智谱 AI (GLM)</option>
+                        <option value="baidu" {% if rt.provider.value=='baidu' %}selected{% endif %}>百度 (文心一言)</option>
+                        <option value="alibaba" {% if rt.provider.value=='alibaba' %}selected{% endif %}>阿里 (通义千问)</option>
+                        <option value="tencent" {% if rt.provider.value=='tencent' %}selected{% endif %}>腾讯 (混元)</option>
+                        <option value="minimax" {% if rt.provider.value=='minimax' %}selected{% endif %}>MiniMax</option>
+                        <option value="xunfei" {% if rt.provider.value=='xunfei' %}selected{% endif %}>讯飞 (星火)</option>
+                    </optgroup>
+                    <optgroup label="聚合平台">
+                        <option value="openrouter" {% if rt.provider.value=='openrouter' %}selected{% endif %}>OpenRouter</option>
+                        <option value="together" {% if rt.provider.value=='together' %}selected{% endif %}>Together AI</option>
+                        <option value="replicate" {% if rt.provider.value=='replicate' %}selected{% endif %}>Replicate</option>
+                        <option value="huggingface" {% if rt.provider.value=='huggingface' %}selected{% endif %}>Hugging Face</option>
+                    </optgroup>
+                    <optgroup label="本地部署">
+                        <option value="ollama" {% if rt.provider.value=='ollama' %}selected{% endif %}>Ollama</option>
+                        <option value="lmstudio" {% if rt.provider.value=='lmstudio' %}selected{% endif %}>LM Studio</option>
+                        <option value="vllm" {% if rt.provider.value=='vllm' %}selected{% endif %}>vLLM</option>
+                        <option value="localai" {% if rt.provider.value=='localai' %}selected{% endif %}>LocalAI</option>
+                    </optgroup>
+                </select>
+                <input name="model_name" value="{{ rt.model_name }}" placeholder="模型名称" class="input-model">
+                <input name="temperature" type="number" step="0.1" value="{{ rt.temperature }}" title="温度 (0-2)" class="input-small">
+                <input name="max_tokens" type="number" value="{{ rt.max_tokens }}" title="最大令牌数" class="input-small">
+                <label class="checkbox-label"><input type="checkbox" name="enabled" {% if rt.enabled %}checked{% endif %}>启用</label>
+            </div>
+            {% else %}
+            <p class="empty-hint">暂无路由配置</p>
+            {% endfor %}
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">保存全部</button>
+            </div>
+        </form>
+    </section>
+    <section id="keys" style="display:none">
+        <h2>API 密钥管理</h2>
+        <div class="key-list">
+        {% for k in k %}
+        <div class="key-row">
+            <span class="provider-badge">{{ k.provider.value }}</span>
+            <span class="masked-key">{{ k.masked }}</span>
+            <span class="status {{ k.status }}">{% if k.status=='ok' %}正常{% elif k.status=='fail' %}失败{% else %}未知{% endif %}</span>
+            <form action="/admin/keys/{{ k.provider.value }}/test" method="post" style="display:inline">
+                <button type="submit" class="btn-small">测试</button>
+            </form>
+            <form action="/admin/keys/{{ k.provider.value }}/delete" method="post" style="display:inline" onsubmit="return confirm('确定删除此密钥？')">
+                <button type="submit" class="btn-small btn-danger">删除</button>
+            </form>
+        </div>
+        {% else %}
+        <p class="empty-hint">暂无密钥，请添加</p>
+        {% endfor %}
+        </div>
+        <h3>添加密钥</h3>
+        <form method="post" action="/admin/keys/openai" id="addKeyForm">
+            <div class="form-row">
+                <select name="provider_select" onchange="this.form.action='/admin/keys/'+this.value">
+                    <optgroup label="国际云服务">
+                        <option value="openai">OpenAI</option>
+                        <option value="anthropic">Anthropic (Claude)</option>
+                        <option value="google">Google (Gemini)</option>
+                        <option value="azure">Azure OpenAI</option>
+                        <option value="aws">AWS Bedrock</option>
+                        <option value="cohere">Cohere</option>
+                        <option value="mistral">Mistral AI</option>
+                        <option value="perplexity">Perplexity</option>
+                    </optgroup>
+                    <optgroup label="国内云服务">
+                        <option value="deepseek">DeepSeek (深度求索)</option>
+                        <option value="moonshot">Moonshot (月之暗面)</option>
+                        <option value="zhipu">智谱 AI (GLM)</option>
+                        <option value="baidu">百度 (文心一言)</option>
+                        <option value="alibaba">阿里 (通义千问)</option>
+                        <option value="tencent">腾讯 (混元)</option>
+                        <option value="minimax">MiniMax</option>
+                        <option value="xunfei">讯飞 (星火)</option>
+                    </optgroup>
+                    <optgroup label="聚合平台">
+                        <option value="openrouter">OpenRouter</option>
+                        <option value="together">Together AI</option>
+                        <option value="replicate">Replicate</option>
+                        <option value="huggingface">Hugging Face</option>
+                    </optgroup>
+                    <optgroup label="本地部署">
+                        <option value="ollama">Ollama</option>
+                        <option value="lmstudio">LM Studio</option>
+                        <option value="vllm">vLLM</option>
+                        <option value="localai">LocalAI</option>
+                    </optgroup>
+                </select>
+                <input name="key" type="password" placeholder="API 密钥" required class="input-key">
+                <button type="submit" class="btn-primary">添加</button>
+            </div>
+        </form>
+    </section>
+    <section id="launch" style="display:none">
+        <h2>启动任务</h2>
+        {% if active_task and active_task.status == 'running' %}
+        <div class="running-task">
+            <p><strong>任务运行中</strong></p>
+            <p>路径: <code>{{ active_task.exe_path }}</code></p>
+            <p>进程号: {{ active_task.pid }}</p>
+            <p>剩余循环: {{ active_task.loop_count }} 次</p>
+            <form action="/admin/launch/stop" method="post" onsubmit="return confirm('确定停止任务？')">
+                <button type="submit" class="btn-danger">停止任务</button>
+            </form>
+        </div>
+        {% else %}
+        <form method="post" action="/admin/launch/start" id="launchForm">
+            <div class="form-group">
+                <label>可执行文件:</label>
+                <div class="input-group">
+                    <select name="exe_path" id="exe" class="select-exe">
+                        {% if exes and exes|length > 0 %}
+                            {% for e in exes %}<option value="{{ e }}">{{ e }}</option>{% endfor %}
+                        {% else %}
+                            <option value="">-- 请手动输入路径 --</option>
+                        {% endif %}
+                    </select>
+                    <input name="exe_path_manual" placeholder="或手动输入: C:/Games/game.exe" class="input-path">
+                </div>
+                <p class="hint">提示: 设置环境变量 <code>PROME_ALLOWED_EXE=C:/Games;D:/Programs</code> 可指定搜索路径</p>
+            </div>
+            <div class="form-group">
+                <label>启动参数:</label>
+                <input name="args" placeholder="--arg1 --arg2" class="input-args">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>自动结束:</label>
+                    <select name="auto_end_type">
+                        <option value="session">会话结束</option>
+                        <option value="time">定时 (秒)</option>
+                        <option value="explored">探索比例 %</option>
+                        <option value="idle">空闲</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>结束值:</label>
+                    <input name="auto_end_value" type="number" value="3600" class="input-small">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="checkbox-label"><input type="checkbox" name="loop_enabled"> 循环模式</label>
+                </div>
+                <div class="form-group">
+                    <label>循环次数:</label>
+                    <input name="loop_count" type="number" value="1" min="1" max="100" class="input-small">
+                </div>
+                <div class="form-group">
+                    <label>间隔 (秒):</label>
+                    <input name="loop_delay" type="number" value="5" class="input-small">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>CPU 限制 %:</label>
+                    <input name="cpu_limit" type="number" value="80" min="1" max="100" class="input-small">
+                </div>
+                <div class="form-group">
+                    <label>内存限制 MB:</label>
+                    <input name="mem_limit" type="number" value="2048" min="64" max="32768" class="input-small">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary btn-large">启动任务</button>
+            </div>
+        </form>
+        {% endif %}
+        <div class="help-box">
+            <h4>使用说明</h4>
+            <pre>{{ help }}</pre>
+        </div>
+    </section>
+    <section id="distill" style="display:none">
+        <h2>蒸馏控制台</h2>
+        <div class="distill-grid">
+            <div class="distill-card">
+                <h3>L1 蒸馏</h3>
+                <p class="distill-desc">从日志中提取短期记忆，适用于房间探索卡住时</p>
+                <button id="l1" onclick="startDistill('l1')" class="btn-primary">手动 L1 蒸馏</button>
+                <div class="progress-container">
+                    <progress id="l1bar" value="0" max="100"></progress>
+                    <span id="l1stage" class="stage-label"></span>
+                </div>
+            </div>
+            <div class="distill-card">
+                <h3>L2 蒸馏</h3>
+                <p class="distill-desc">固化策略到长期记忆，适用于 Boss 战后</p>
+                <button id="l2" onclick="startDistill('l2')" class="btn-primary">手动 L2 蒸馏</button>
+                <div class="progress-container">
+                    <progress id="l2bar" value="0" max="100"></progress>
+                    <span id="l2stage" class="stage-label"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="docs" style="display:none">
+        <h2>文档中心</h2>
+        <div class="docs-container">
+            <aside class="docs-sidebar">
+                <h4>文档列表</h4>
+                <ul id="doclist">
+                {% for d in docs %}
+                <li><a href="#" onclick="loadDoc('{{ d.path }}');return false">{{ d.name }}</a></li>
+                {% else %}
+                <li class="empty-hint">暂无文档</li>
+                {% endfor %}
+                </ul>
+            </aside>
+            <aside class="toc-sidebar" id="toc"></aside>
+            <main class="docs-content" id="doc">
+                <p class="empty-hint">请从左侧选择文档</p>
+            </main>
+        </div>
+    </section>
+    <footer>
+        <p>PROME Admin v8.3 | <a href="/admin/export">导出配置</a> | <a href="#" onclick="document.getElementById('importInput').click();return false">导入配置</a></p>
+        <input type="file" id="importInput" style="display:none" accept=".json" onchange="importConfig(this)">
+    </footer>
+    <script>
+    var token='{{ token }}';
+    var currentTab='roles';
+    
+    function tab(n){
+        document.querySelectorAll('section').forEach(s=>s.style.display='none');
+        document.getElementById(n).style.display='block';
+        currentTab=n;
+        localStorage.setItem('adminTab',n);
+        document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+        document.querySelector('.nav-btn[data-tab="'+n+'"]').classList.add('active');
+    }
+    
+    function showToast(msg,type){
+        var t=document.getElementById('toast');
+        t.textContent=msg;
+        t.className='toast toast-'+type;
+        t.style.display='block';
+        setTimeout(function(){t.style.display='none'},3000);
+    }
+    
+    function startDistill(level){
+        var bar=document.getElementById(level+'bar');
+        var stage=document.getElementById(level+'stage');
+        var btn=document.getElementById(level);
+        bar.parentElement.style.display='block';
+        bar.value=0;
+        stage.textContent='准备中...';
+        btn.disabled=true;
+        var es=new EventSource('/admin/distill/stream?level='+level+'&token='+token);
+        es.onmessage=function(e){
+            var d=JSON.parse(e.data);
+            bar.value=d.pct;
+            stage.textContent=d.stage+' ('+d.pct+'%)';
+            if(d.pct>=100){
+                es.close();
+                setTimeout(function(){
+                    bar.parentElement.style.display='none';
+                    stage.textContent='';
+                    btn.disabled=false;
+                    showToast('蒸馏完成!','success');
+                },2000);
+            }
+        };
+        es.onerror=function(){
+            es.close();
+            btn.disabled=false;
+            showToast('连接中断','error');
+        };
+        fetch('/admin/distill/manual/'+level,{method:'POST',credentials:'include'})
+            .then(r=>r.json())
+            .then(d=>{if(!d.ok)showToast('启动失败: '+(d.detail||'未知错误'),'error')})
+            .catch(e=>showToast('请求失败: '+e.message,'error'));
+    }
+    
+    async function loadDoc(p){
+        var docEl=document.getElementById('doc');
+        var tocEl=document.getElementById('toc');
+        docEl.innerHTML='<p class="loading">加载中...</p>';
+        try{
+            var r=await fetch('/admin/docs/'+p);
+            if(!r.ok)throw new Error('文档不存在');
+            var d=await r.json();
+            docEl.innerHTML=d.html;
+            tocEl.innerHTML=d.toc;
+        }catch(e){
+            docEl.innerHTML='<p class="error">加载失败: '+e.message+'</p>';
+        }
+    }
+    
+    function importConfig(input){
+        if(!input.files.length)return;
+        var file=input.files[0];
+        var reader=new FileReader();
+        reader.onload=function(e){
+            fetch('/admin/import',{
+                method:'POST',
+                body:e.target.result,
+                headers:{'Content-Type':'application/json'}
+            })
+            .then(r=>r.json())
+            .then(d=>showToast('导入成功: '+d.imported_routes+' 路由, '+d.imported_keys+' 密钥','success'))
+            .catch(e=>showToast('导入失败: '+e.message,'error'));
+        };
+        reader.readAsText(file);
+    }
+    
+    document.addEventListener('DOMContentLoaded',function(){
+        var savedTab=localStorage.getItem('adminTab');
+        if(savedTab)tab(savedTab);
+        
+        document.querySelectorAll('form').forEach(function(f){
+            f.addEventListener('submit',function(){
+                var btn=f.querySelector('button[type="submit"]');
+                if(btn)btn.textContent='处理中...';
+            });
+        });
+    });
+    
+    document.addEventListener('keydown',function(e){
+        if(e.altKey&&e.key>='1'&&e.key<='6'){
+            var tabs=['roles','routes','keys','launch','distill','docs'];
+            tab(tabs[parseInt(e.key)-1]);
+        }
+    });
+    </script>
+</body>
+</html>

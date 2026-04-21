@@ -1,0 +1,439 @@
+{
+  "experiment": "EXP-002_REAL",
+  "date": "2026-04-17T13:51:45.906674",
+  "total_time_seconds": 121.22251892089844,
+  "tasks": [
+    {
+      "task_id": "T3",
+      "task_name": "多步骤办公任务（记事本）",
+      "start_time": 1776404989.7238476,
+      "status": "FAIL",
+      "steps": [
+        {
+          "step": "T3.1",
+          "status": "START",
+          "detail": "Win+R 打开运行对话框",
+          "time": 1776404989.7238476,
+          "observation": ""
+        },
+        {
+          "step": "T3.1",
+          "status": "PASS",
+          "detail": "运行对话框已打开",
+          "time": 1776404991.2393312,
+          "observation": "活动窗口: 运行"
+        },
+        {
+          "step": "T3.2",
+          "status": "START",
+          "detail": "输入 notepad 并按回车",
+          "time": 1776404991.2398345,
+          "observation": ""
+        },
+        {
+          "step": "T3.2",
+          "status": "PASS",
+          "detail": "notepad 命令已执行",
+          "time": 1776404994.786199,
+          "observation": ""
+        },
+        {
+          "step": "T3.3",
+          "status": "START",
+          "detail": "等待记事本窗口出现",
+          "time": 1776404994.786199,
+          "observation": ""
+        },
+        {
+          "step": "T3.3",
+          "status": "WARN",
+          "detail": "未检测到记事本窗口，但继续执行",
+          "time": 1776405010.1148992,
+          "observation": ""
+        },
+        {
+          "step": "T3.4",
+          "status": "START",
+          "detail": "在记事本中输入文字",
+          "time": 1776405010.1154022,
+          "observation": ""
+        },
+        {
+          "step": "T3.4",
+          "status": "PASS",
+          "detail": "文字已输入: EXP-002 Test: PROME System Real Task Verification",
+          "time": 1776405016.4703732,
+          "observation": ""
+        },
+        {
+          "step": "T3.5",
+          "status": "START",
+          "detail": "Ctrl+S 打开保存对话框",
+          "time": 1776405016.4703732,
+          "observation": ""
+        },
+        {
+          "step": "T3.5",
+          "status": "WARN",
+          "detail": "未检测到保存对话框",
+          "time": 1776405034.3420098,
+          "observation": ""
+        },
+        {
+          "step": "T3.6",
+          "status": "START",
+          "detail": "输入文件名并保存",
+          "time": 1776405034.3420098,
+          "observation": ""
+        },
+        {
+          "step": "T3.6",
+          "status": "PASS",
+          "detail": "文件已保存到: C:\\Users\\Administrator\\Desktop\\EXP002_TEST.txt",
+          "time": 1776405043.4162395,
+          "observation": ""
+        },
+        {
+          "step": "T3.7",
+          "status": "START",
+          "detail": "验证文件是否存在于桌面",
+          "time": 1776405043.4162395,
+          "observation": ""
+        },
+        {
+          "step": "T3.7",
+          "status": "FAIL",
+          "detail": "文件不存在于桌面",
+          "time": 1776405043.4162395,
+          "observation": ""
+        }
+      ],
+      "end_time": 1776405043.4162395,
+      "summary": "文件保存失败",
+      "duration": 53.692391872406006
+    },
+    {
+      "task_id": "T5",
+      "task_name": "失败恢复与学习能力验证",
+      "start_time": 1776405045.4260569,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T5.1",
+          "status": "START",
+          "detail": "尝试执行不存在的操作",
+          "time": 1776405045.5887535,
+          "observation": ""
+        },
+        {
+          "step": "T5.1",
+          "status": "PASS",
+          "detail": "失败已记录到 FailureTracker",
+          "time": 1776405045.5912585,
+          "observation": ""
+        },
+        {
+          "step": "T5.2",
+          "status": "START",
+          "detail": "评估未知任务能力",
+          "time": 1776405045.5912585,
+          "observation": ""
+        },
+        {
+          "step": "T5.2",
+          "status": "PASS",
+          "detail": "能力评估完成: uncertainty=0.424904758388156",
+          "time": 1776405045.5922613,
+          "observation": ""
+        },
+        {
+          "step": "T5.3",
+          "status": "START",
+          "detail": "模拟多次失败",
+          "time": 1776405045.5922613,
+          "observation": ""
+        },
+        {
+          "step": "T5.3",
+          "status": "PASS",
+          "detail": "失败统计: 4 次失败",
+          "time": 1776405045.5922613,
+          "observation": ""
+        },
+        {
+          "step": "T5.4",
+          "status": "START",
+          "detail": "分析失败模式",
+          "time": 1776405045.5922613,
+          "observation": ""
+        },
+        {
+          "step": "T5.4",
+          "status": "PASS",
+          "detail": "失败模式分析完成，发现 6 种模式",
+          "time": 1776405045.5922613,
+          "observation": ""
+        },
+        {
+          "step": "T5.5",
+          "status": "START",
+          "detail": "尝试打开不存在的程序",
+          "time": 1776405045.5922613,
+          "observation": ""
+        },
+        {
+          "step": "T5.5",
+          "status": "PASS",
+          "detail": "程序不存在（预期行为）",
+          "time": 1776405045.5932612,
+          "observation": ""
+        }
+      ],
+      "end_time": 1776405045.5937643,
+      "summary": "失败恢复机制验证完成",
+      "duration": 0.1677074432373047
+    },
+    {
+      "task_id": "T1",
+      "task_name": "浏览器搜索学习任务",
+      "start_time": 1776405046.6063297,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T1.1",
+          "status": "START",
+          "detail": "打开浏览器（Edge）",
+          "time": 1776405046.6063297,
+          "observation": ""
+        },
+        {
+          "step": "T1.1",
+          "status": "PASS",
+          "detail": "浏览器已打开",
+          "time": 1776405051.616114,
+          "observation": ""
+        },
+        {
+          "step": "T1.2",
+          "status": "START",
+          "detail": "等待百度页面加载",
+          "time": 1776405051.616114,
+          "observation": ""
+        },
+        {
+          "step": "T1.2",
+          "status": "PASS",
+          "detail": "页面已加载",
+          "time": 1776405054.6255703,
+          "observation": ""
+        },
+        {
+          "step": "T1.3",
+          "status": "START",
+          "detail": "点击搜索框并输入搜索词",
+          "time": 1776405054.6255703,
+          "observation": ""
+        },
+        {
+          "step": "T1.3",
+          "status": "PASS",
+          "detail": "搜索词已输入: Python装饰器教程",
+          "time": 1776405058.370699,
+          "observation": ""
+        },
+        {
+          "step": "T1.4",
+          "status": "START",
+          "detail": "按回车执行搜索",
+          "time": 1776405058.370699,
+          "observation": ""
+        },
+        {
+          "step": "T1.5",
+          "status": "START",
+          "detail": "截图保存搜索结果",
+          "time": 1776405063.883627,
+          "observation": ""
+        },
+        {
+          "step": "T1.5",
+          "status": "PASS",
+          "detail": "截图已保存: docs\\exps\\EXP_002_PROME真实任务执行验证\\screenshots\\T1_search_result_20260417_135103.png",
+          "time": 1776405063.9958112,
+          "observation": ""
+        }
+      ],
+      "end_time": 1776405063.9958112,
+      "summary": "浏览器搜索任务完成，已搜索并截图",
+      "duration": 17.38948154449463
+    },
+    {
+      "task_id": "T2",
+      "task_name": "网页小游戏任务（2048）",
+      "start_time": 1776405067.0036519,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T2.1",
+          "status": "START",
+          "detail": "打开浏览器",
+          "time": 1776405067.0036519,
+          "observation": ""
+        },
+        {
+          "step": "T2.1",
+          "status": "PASS",
+          "detail": "浏览器已打开",
+          "time": 1776405072.0166566,
+          "observation": ""
+        },
+        {
+          "step": "T2.2",
+          "status": "START",
+          "detail": "等待游戏加载",
+          "time": 1776405072.0166566,
+          "observation": ""
+        },
+        {
+          "step": "T2.2",
+          "status": "PASS",
+          "detail": "游戏已加载",
+          "time": 1776405077.0220013,
+          "observation": ""
+        },
+        {
+          "step": "T2.3",
+          "status": "START",
+          "detail": "尝试方向键操作",
+          "time": 1776405077.0220013,
+          "observation": ""
+        },
+        {
+          "step": "T2.3",
+          "status": "PASS",
+          "detail": "已执行 4 步操作",
+          "time": 1776405083.0954728,
+          "observation": ""
+        },
+        {
+          "step": "T2.4",
+          "status": "START",
+          "detail": "截图保存游戏状态",
+          "time": 1776405083.0954728,
+          "observation": ""
+        },
+        {
+          "step": "T2.4",
+          "status": "PASS",
+          "detail": "截图已保存: docs\\exps\\EXP_002_PROME真实任务执行验证\\screenshots\\T2_2048_game_20260417_135123.png",
+          "time": 1776405083.1777472,
+          "observation": ""
+        }
+      ],
+      "end_time": 1776405083.1777472,
+      "summary": "2048游戏任务完成，已操作并截图",
+      "duration": 16.174095392227173
+    },
+    {
+      "task_id": "T4",
+      "task_name": "浏览器学习+知识蒸馏端到端",
+      "start_time": 1776405086.181161,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T4.1",
+          "status": "START",
+          "detail": "搜索杀戮尖塔2攻略",
+          "time": 1776405086.181161,
+          "observation": ""
+        },
+        {
+          "step": "T4.1",
+          "status": "PASS",
+          "detail": "浏览器已打开搜索结果",
+          "time": 1776405091.194916,
+          "observation": ""
+        },
+        {
+          "step": "T4.2",
+          "status": "START",
+          "detail": "等待页面加载并截图",
+          "time": 1776405091.1954505,
+          "observation": ""
+        },
+        {
+          "step": "T4.2",
+          "status": "PASS",
+          "detail": "搜索结果截图已保存: docs\\exps\\EXP_002_PROME真实任务执行验证\\screenshots\\T4_search_20260417_135136.png",
+          "time": 1776405096.313337,
+          "observation": ""
+        },
+        {
+          "step": "T4.3",
+          "status": "START",
+          "detail": "尝试OCR提取文字",
+          "time": 1776405096.313337,
+          "observation": ""
+        },
+        {
+          "step": "T4.3",
+          "status": "WARN",
+          "detail": "OCR不可用: 'PaddleOCR' object is not callable",
+          "time": 1776405105.3134577,
+          "observation": ""
+        },
+        {
+          "step": "T4.4",
+          "status": "START",
+          "detail": "存储学习内容到记忆系统",
+          "time": 1776405105.3139598,
+          "observation": ""
+        },
+        {
+          "step": "T4.4",
+          "status": "PASS",
+          "detail": "学习内容已存储到记忆系统",
+          "time": 1776405105.3139598,
+          "observation": ""
+        },
+        {
+          "step": "T4.5",
+          "status": "START",
+          "detail": "触发知识蒸馏",
+          "time": 1776405105.3139598,
+          "observation": ""
+        },
+        {
+          "step": "T4.5",
+          "status": "PASS",
+          "detail": "学习完成事件已发布",
+          "time": 1776405105.8207242,
+          "observation": ""
+        },
+        {
+          "step": "T4.6",
+          "status": "START",
+          "detail": "验证知识是否存储成功",
+          "time": 1776405105.9051678,
+          "observation": ""
+        },
+        {
+          "step": "T4.6",
+          "status": "PASS",
+          "detail": "记忆系统统计: {'short_term': {'execution_logs': 1, 'hypotheses': 0, 'capacity': 100}, 'vector_db': {'enabled': False}, 'graph_db': {'enabled': False}}",
+          "time": 1776405105.9051678,
+          "observation": ""
+        }
+      ],
+      "end_time": 1776405105.9051678,
+      "summary": "学习+蒸馏端到端任务完成",
+      "duration": 19.72400689125061
+    }
+  ],
+  "summary": {
+    "total_tasks": 5,
+    "passed": 4,
+    "failed": 1,
+    "pass_rate": "80.0%"
+  }
+}

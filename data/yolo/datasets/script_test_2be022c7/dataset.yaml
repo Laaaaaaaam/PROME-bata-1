@@ -1,0 +1,5 @@
+path: E:\PROME\data\yolo\datasets\script_test_2be022c7
+train: images
+val: images
+nc: 1
+names: ['a']

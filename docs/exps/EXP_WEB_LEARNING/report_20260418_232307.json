@@ -1,0 +1,78 @@
+{
+  "experiment": "PROME 网页学习实验",
+  "timestamp": "2026-04-18T23:23:07.155079",
+  "total_duration": 31.554737091064453,
+  "stages": [
+    {
+      "name": "环境验证",
+      "start": 1776525755.6003418,
+      "status": "success",
+      "details": {
+        "game_name": "杀戮尖塔2",
+        "max_pages": 2
+      },
+      "end": 1776525756.2395027,
+      "duration": 0.6391608715057373
+    },
+    {
+      "name": "初始化 MetaController",
+      "start": 1776525756.2395027,
+      "status": "success",
+      "details": {
+        "controller_initialized": true
+      },
+      "end": 1776525773.9103053,
+      "duration": 17.6708025932312
+    },
+    {
+      "name": "网页学习执行",
+      "start": 1776525773.9103053,
+      "status": "failed",
+      "details": {
+        "success": false,
+        "game_name": "杀戮尖塔2",
+        "tutorials_found": 0,
+        "skills_generated": 0,
+        "skills_registered": 0,
+        "pages_visited": 0,
+        "tutorial_urls": [],
+        "errors": [
+          "无法导航到 URL: 2"
+        ]
+      },
+      "end": 1776525786.7064323,
+      "duration": 12.796127080917358
+    },
+    {
+      "name": "验证知识蒸馏结果",
+      "start": 1776525786.706936,
+      "status": "failed",
+      "details": {},
+      "end": 1776525786.7104635,
+      "duration": 0.0035276412963867188
+    },
+    {
+      "name": "清理资源",
+      "start": 1776525786.7104635,
+      "status": "success",
+      "details": {},
+      "end": 1776525787.153542,
+      "duration": 0.44307851791381836
+    }
+  ],
+  "metrics": {
+    "controller_status": "stopped",
+    "tutorials_found": 0,
+    "skills_generated": 0,
+    "skills_registered": 0,
+    "pages_visited": 0
+  },
+  "errors": [
+    {
+      "stage": "蒸馏验证",
+      "error": "An instance of Chroma already exists for E:\\PROME\\data\\chroma_db with different settings",
+      "time": 1776525786.7104635
+    }
+  ],
+  "success": false
+}

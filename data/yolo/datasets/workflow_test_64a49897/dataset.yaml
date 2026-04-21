@@ -1,0 +1,5 @@
+path: E:\PROME\data\yolo\datasets\workflow_test_64a49897
+train: images
+val: images
+nc: 3
+names: ['card', 'button', 'enemy']

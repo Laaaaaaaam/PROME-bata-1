@@ -1,0 +1,9 @@
+{
+  "description": "任务执行后截图",
+  "category": "post_execution",
+  "screenshot_id": "step_001_post_execution",
+  "screenshot_path": "e:\\PROME\\docs\\exps\\EXP_002_PROME 真实任务执行验证/task_20260417_181126/execution_system/screenshots/post_execution_step_001_post_execution.png",
+  "timing": "post_execution",
+  "step_index": 1,
+  "timestamp": "2026-04-17T18:12:48.911411"
+}

@@ -1,0 +1,9 @@
+# 测试本地文档学习源
+# 使用示例: curl -X POST http://localhost:8000/api/learn/start -H "Content-Type: application/json" -d @test_doc_learn.json
+
+{
+    "game_name": "测试游戏",
+    "learning_type": "documentation",
+    "local_path": "E:\\PROME\\docs\\examples\\test-game-guide.md",
+    "max_pages": 5
+}

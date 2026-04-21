@@ -1,0 +1,5 @@
+path: E:\PROME\data\yolo\datasets\valid_upload_test_181b43d6
+train: images
+val: images
+nc: 2
+names: ['card', 'button']

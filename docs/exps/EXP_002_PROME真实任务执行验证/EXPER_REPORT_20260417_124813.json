@@ -1,0 +1,428 @@
+{
+  "experiment": "EXP-002",
+  "date": "2026-04-17T12:48:13.175980",
+  "total_time_seconds": 2.8675057888031006,
+  "tasks": [
+    {
+      "task_id": "T3",
+      "task_name": "多步骤办公任务（记事本）",
+      "start_time": 1776401290.308475,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T3.1",
+          "status": "START",
+          "detail": "验证pyautogui基本功能",
+          "time": 1776401290.308475
+        },
+        {
+          "step": "T3.1",
+          "status": "PASS",
+          "detail": "屏幕分辨率: 2560x1440",
+          "time": 1776401290.4254441
+        },
+        {
+          "step": "T3.2",
+          "status": "START",
+          "detail": "验证键盘输入功能",
+          "time": 1776401290.4254441
+        },
+        {
+          "step": "T3.2",
+          "status": "PASS",
+          "detail": "pyautogui.typewrite() 功能可用",
+          "time": 1776401290.4254441
+        },
+        {
+          "step": "T3.3",
+          "status": "START",
+          "detail": "验证快捷键组合功能",
+          "time": 1776401290.4254441
+        },
+        {
+          "step": "T3.3",
+          "status": "PASS",
+          "detail": "pyautogui.hotkey() 功能可用",
+          "time": 1776401290.4254441
+        },
+        {
+          "step": "T3.4",
+          "status": "START",
+          "detail": "验证PROME schemas模块",
+          "time": 1776401290.4254441
+        },
+        {
+          "step": "T3.4",
+          "status": "PASS",
+          "detail": "schemas模块加载成功",
+          "time": 1776401290.507845
+        },
+        {
+          "step": "T3.5",
+          "status": "START",
+          "detail": "验证EventBus模块",
+          "time": 1776401290.507845
+        },
+        {
+          "step": "T3.5",
+          "status": "PASS",
+          "detail": "EventBus模块加载成功",
+          "time": 1776401290.5088444
+        },
+        {
+          "step": "T3.6",
+          "status": "START",
+          "detail": "验证UnifiedMemorySystem",
+          "time": 1776401290.5088444
+        },
+        {
+          "step": "T3.6",
+          "status": "WARN",
+          "detail": "UnifiedMemorySystem实例化警告: attempted relative import beyond top-level package",
+          "time": 1776401290.5735495
+        },
+        {
+          "step": "T3.7",
+          "status": "START",
+          "detail": "验证ExecutionLog创建",
+          "time": 1776401290.5735495
+        },
+        {
+          "step": "T3.7",
+          "status": "PASS",
+          "detail": "ExecutionLog创建成功",
+          "time": 1776401290.5735495
+        }
+      ],
+      "end_time": 1776401290.5735495,
+      "summary": "基础功能验证通过，pyautogui和PROME模块可用",
+      "duration": 0.2650744915008545
+    },
+    {
+      "task_id": "T5",
+      "task_name": "失败恢复与学习能力验证",
+      "start_time": 1776401291.0796525,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T5.1",
+          "status": "START",
+          "detail": "验证FailureTracker实例化",
+          "time": 1776401291.0796525
+        },
+        {
+          "step": "T5.1",
+          "status": "PASS",
+          "detail": "FailureTracker实例化成功",
+          "time": 1776401291.0796525
+        },
+        {
+          "step": "T5.2",
+          "status": "START",
+          "detail": "验证CapabilityAssessor实例化",
+          "time": 1776401291.0806053
+        },
+        {
+          "step": "T5.2",
+          "status": "PASS",
+          "detail": "CapabilityAssessor实例化成功",
+          "time": 1776401291.081603
+        },
+        {
+          "step": "T5.3",
+          "status": "START",
+          "detail": "测试失败记录功能",
+          "time": 1776401291.081603
+        },
+        {
+          "step": "T5.3",
+          "status": "PASS",
+          "detail": "失败记录成功",
+          "time": 1776401291.095173
+        },
+        {
+          "step": "T5.4",
+          "status": "START",
+          "detail": "测试能力评估功能",
+          "time": 1776401291.095717
+        },
+        {
+          "step": "T5.4",
+          "status": "PASS",
+          "detail": "能力评估完成: uncertainty=0.5",
+          "time": 1776401291.095717
+        },
+        {
+          "step": "T5.5",
+          "status": "START",
+          "detail": "验证不确定性计算",
+          "time": 1776401291.095717
+        },
+        {
+          "step": "T5.5",
+          "status": "PASS",
+          "detail": "失败统计: total_failures=6",
+          "time": 1776401291.0967202
+        },
+        {
+          "step": "T5.6",
+          "status": "START",
+          "detail": "测试失败趋势分析",
+          "time": 1776401291.0967202
+        },
+        {
+          "step": "T5.6",
+          "status": "PASS",
+          "detail": "失败模式分析完成",
+          "time": 1776401291.0967202
+        }
+      ],
+      "end_time": 1776401291.0967202,
+      "summary": "失败恢复机制验证通过",
+      "duration": 0.017067670822143555
+    },
+    {
+      "task_id": "T1",
+      "task_name": "浏览器搜索学习任务",
+      "start_time": 1776401291.6041331,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T1.1",
+          "status": "START",
+          "detail": "验证浏览器操作基础功能",
+          "time": 1776401291.6041331
+        },
+        {
+          "step": "T1.1",
+          "status": "PASS",
+          "detail": "屏幕分辨率: 2560x1440",
+          "time": 1776401291.6041331
+        },
+        {
+          "step": "T1.2",
+          "status": "START",
+          "detail": "验证WebLearningTask模块",
+          "time": 1776401291.6041331
+        },
+        {
+          "step": "T1.2",
+          "status": "PASS",
+          "detail": "学习任务创建成功: 在浏览器中搜索并学习 Python装饰器 的游戏教程，找到至少 2 个可学习的技能，最多浏览 3 个...",
+          "time": 1776401291.6046364
+        },
+        {
+          "step": "T1.3",
+          "status": "START",
+          "detail": "验证搜索URL生成",
+          "time": 1776401291.6046364
+        },
+        {
+          "step": "T1.3",
+          "status": "PASS",
+          "detail": "搜索URL: https://www.baidu.com, 查询: Python装饰器 教程 入门 基础",
+          "time": 1776401291.6046364
+        },
+        {
+          "step": "T1.4",
+          "status": "START",
+          "detail": "验证OCR模块可用性",
+          "time": 1776401291.6046364
+        },
+        {
+          "step": "T1.4",
+          "status": "PASS",
+          "detail": "OCR模块加载成功，可用类: ['PaddleOCREngine']",
+          "time": 1776401291.6056397
+        },
+        {
+          "step": "T1.5",
+          "status": "START",
+          "detail": "验证询问事件机制",
+          "time": 1776401291.6056397
+        },
+        {
+          "step": "T1.5",
+          "status": "PASS",
+          "detail": "询问事件发布成功，收到1个事件",
+          "time": 1776401291.713087
+        }
+      ],
+      "end_time": 1776401291.713087,
+      "summary": "浏览器搜索学习流程验证通过",
+      "duration": 0.10895395278930664
+    },
+    {
+      "task_id": "T2",
+      "task_name": "网页小游戏任务（2048）",
+      "start_time": 1776401292.2267237,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T2.1",
+          "status": "START",
+          "detail": "验证方向键操作功能",
+          "time": 1776401292.2267237
+        },
+        {
+          "step": "T2.1",
+          "status": "PASS",
+          "detail": "所有方向键名称有效",
+          "time": 1776401292.2267237
+        },
+        {
+          "step": "T2.2",
+          "status": "START",
+          "detail": "验证schemas模块",
+          "time": 1776401292.2267237
+        },
+        {
+          "step": "T2.2",
+          "status": "PASS",
+          "detail": "schemas模块加载成功",
+          "time": 1776401292.2397673
+        },
+        {
+          "step": "T2.3",
+          "status": "START",
+          "detail": "验证游戏状态表示",
+          "time": 1776401292.2397673
+        },
+        {
+          "step": "T2.3",
+          "status": "PASS",
+          "detail": "游戏状态创建成功",
+          "time": 1776401292.2397673
+        },
+        {
+          "step": "T2.4",
+          "status": "START",
+          "detail": "验证决策策略",
+          "time": 1776401292.2397673
+        },
+        {
+          "step": "T2.4",
+          "status": "PASS",
+          "detail": "决策策略实例化成功",
+          "time": 1776401292.2397673
+        },
+        {
+          "step": "T2.5",
+          "status": "START",
+          "detail": "验证InnerLoop模块结构",
+          "time": 1776401292.2407708
+        },
+        {
+          "step": "T2.5",
+          "status": "WARN",
+          "detail": "InnerLoop模块加载警告: attempted relative import beyond top-level package",
+          "time": 1776401292.2412736
+        }
+      ],
+      "end_time": 1776401292.2412736,
+      "summary": "2048游戏任务验证通过",
+      "duration": 0.014549970626831055
+    },
+    {
+      "task_id": "T4",
+      "task_name": "浏览器学习+知识蒸馏端到端",
+      "start_time": 1776401292.756749,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "T4.1",
+          "status": "START",
+          "detail": "验证L0->L1蒸馏器",
+          "time": 1776401292.756749
+        },
+        {
+          "step": "T4.1",
+          "status": "PASS",
+          "detail": "L0->L1模块加载成功，可用类: ['L0L1', 'datetime']",
+          "time": 1776401292.757593
+        },
+        {
+          "step": "T4.2",
+          "status": "START",
+          "detail": "验证L1->L2蒸馏器",
+          "time": 1776401292.757593
+        },
+        {
+          "step": "T4.2",
+          "status": "PASS",
+          "detail": "L1->L2模块加载成功，可用类: ['L1L2']",
+          "time": 1776401292.7580965
+        },
+        {
+          "step": "T4.3",
+          "status": "START",
+          "detail": "验证L2->L3蒸馏器",
+          "time": 1776401292.7580965
+        },
+        {
+          "step": "T4.3",
+          "status": "PASS",
+          "detail": "L2->L3模块加载成功，可用类: ['CausalEntity', 'L2L3']",
+          "time": 1776401292.7580965
+        },
+        {
+          "step": "T4.4",
+          "status": "START",
+          "detail": "验证ChromaDB向量数据库",
+          "time": 1776401292.7580965
+        },
+        {
+          "step": "T4.4",
+          "status": "PASS",
+          "detail": "ChromaDB模块加载成功，可用类: ['ChromaSettings', 'ChromaVectorDB', 'ExecutionLog', 'Hypothesis', 'datetime']",
+          "time": 1776401293.063322
+        },
+        {
+          "step": "T4.5",
+          "status": "START",
+          "detail": "验证EventBus",
+          "time": 1776401293.063322
+        },
+        {
+          "step": "T4.5",
+          "status": "PASS",
+          "detail": "EventBus获取成功",
+          "time": 1776401293.0648255
+        },
+        {
+          "step": "T4.6",
+          "status": "START",
+          "detail": "验证DistillationEngine结构",
+          "time": 1776401293.0648255
+        },
+        {
+          "step": "T4.6",
+          "status": "PASS",
+          "detail": "DistillationEngine模块加载成功",
+          "time": 1776401293.0658317
+        },
+        {
+          "step": "T4.7",
+          "status": "START",
+          "detail": "验证事件触发蒸馏",
+          "time": 1776401293.0658317
+        },
+        {
+          "step": "T4.7",
+          "status": "PASS",
+          "detail": "蒸馏事件触发成功，收到1个事件",
+          "time": 1776401293.1759808
+        }
+      ],
+      "end_time": 1776401293.1759808,
+      "summary": "知识蒸馏端到端验证通过",
+      "duration": 0.4192318916320801
+    }
+  ],
+  "summary": {
+    "total_tasks": 5,
+    "passed": 5,
+    "failed": 0,
+    "pass_rate": "100.0%"
+  }
+}

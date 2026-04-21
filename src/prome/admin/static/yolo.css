@@ -1,0 +1,275 @@
+.yolo-container {
+    display: flex;
+    height: calc(90vh - 100px);
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 280px;
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.sidebar h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.sidebar h4 {
+    margin: 15px 0 10px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+#create-ds-form {
+    margin-bottom: 20px;
+}
+
+#create-ds-form input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#create-ds-form button {
+    width: 100%;
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#create-ds-form button:hover {
+    background: #218838;
+}
+
+.dataset-item {
+    padding: 10px;
+    margin-bottom: 5px;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s;
+}
+
+.dataset-item:hover {
+    border-color: #007bff;
+    background: #f0f7ff;
+}
+
+.dataset-item.active {
+    border-color: #007bff;
+    background: #e7f1ff;
+}
+
+.dataset-item strong {
+    display: block;
+    color: #333;
+}
+
+.ds-info {
+    font-size: 12px;
+    color: #666;
+}
+
+#image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.image-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.image-thumb:hover {
+    border-color: #007bff;
+}
+
+.image-thumb.active {
+    border-color: #28a745;
+}
+
+#pagination {
+    margin-top: 10px;
+    text-align: center;
+}
+
+#pagination button {
+    padding: 5px 15px;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#pagination button:hover {
+    background: #f0f0f0;
+}
+
+.canvas-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.toolbar {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+    background: #f8f9fa;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.toolbar input[type="file"] {
+    padding: 5px;
+}
+
+.toolbar select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+}
+
+.toolbar button {
+    padding: 8px 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #0056b3;
+}
+
+.canvas-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    overflow: auto;
+    position: relative;
+}
+
+#canvas {
+    cursor: crosshair;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+#box-list {
+    width: 250px;
+    border-left: 1px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+#box-list h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+#boxes-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#boxes-ul li {
+    padding: 8px 10px;
+    margin-bottom: 5px;
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#boxes-ul li:hover {
+    border-color: #007bff;
+}
+
+#boxes-ul li.selected {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+#boxes-ul li .box-info {
+    flex: 1;
+}
+
+#boxes-ul li .box-delete {
+    color: #dc3545;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+#boxes-ul li .box-delete:hover {
+    background: #dc3545;
+    color: white;
+    border-radius: 3px;
+}
+
+.class-colors {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.class-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+}
+
+.empty-state {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+}
+
+.empty-state h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #666;
+}

@@ -1,0 +1,72 @@
+{
+  "test_time": "2026-04-12 03:15:54",
+  "results": {
+    "l1_cache": {
+      "set_avg_ms": 0.0018616700000000166,
+      "set_min_ms": 0.000799999999995249,
+      "set_max_ms": 0.3034999999999982,
+      "get_hit_avg_ms": 0.0007813000000000125,
+      "get_hit_min_ms": 0.0002999999999808711,
+      "get_hit_max_ms": 0.06980000000000874,
+      "get_miss_avg_ms": 0.0007582700000000637,
+      "ops_per_second": 537152.1268538415
+    },
+    "distributed_cache": {
+      "cache_avg_ms": 0.005540679999999903,
+      "get_hit_avg_ms": 0.003775140000000099,
+      "get_miss_avg_ms": 0.0033051600000000127,
+      "ops_per_second": 180483.2619822869
+    },
+    "consistent_hash": {
+      "single_lookup_avg_us": 10.110320000000028,
+      "multi_lookup_avg_us": 24.996689999999926,
+      "lookups_per_second": 98908.83770246612
+    },
+    "shard_manager": {
+      "node_lookup_avg_us": 11.773960000000226,
+      "slot_calc_avg_us": 1.1151900000010317,
+      "lookups_per_second": 84933.19155152392
+    },
+    "concurrent": {
+      "threads_1": {
+        "total_time_s": 0.0015573000000000947,
+        "ops_per_second": 642137.0320425988,
+        "avg_latency_ms": 0.0008749000000001228
+      },
+      "threads_2": {
+        "total_time_s": 0.002812900000000007,
+        "ops_per_second": 711009.9896903534,
+        "avg_latency_ms": 0.0010938999999989263
+      },
+      "threads_4": {
+        "total_time_s": 0.0049023999999999734,
+        "ops_per_second": 815926.892950396,
+        "avg_latency_ms": 0.001011550000000111
+      },
+      "threads_8": {
+        "total_time_s": 0.008265500000000037,
+        "ops_per_second": 967878.5312443245,
+        "avg_latency_ms": 0.0008525875000002792
+      },
+      "threads_16": {
+        "total_time_s": 0.021815800000000052,
+        "ops_per_second": 733413.3976292395,
+        "avg_latency_ms": 0.001136424999999143
+      }
+    },
+    "comparison": {
+      "distributed_cache_avg_ms": 0.006434420000000141,
+      "hybrid_cache_avg_ms": 0.005386800000000558,
+      "distributed_get_avg_ms": 0.004409479999999832,
+      "hybrid_get_avg_ms": 0.003618980000000693,
+      "overhead_percent": 19.44790970519556
+    }
+  },
+  "summary": {
+    "l1_cache_ops_per_second": 537152.1268538415,
+    "distributed_cache_ops_per_second": 180483.2619822869,
+    "consistent_hash_ops_per_second": 98908.83770246612,
+    "shard_manager_ops_per_second": 84933.19155152392,
+    "max_concurrent_ops": 967878.5312443245
+  }
+}

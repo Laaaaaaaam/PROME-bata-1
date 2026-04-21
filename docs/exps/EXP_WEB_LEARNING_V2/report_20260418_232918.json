@@ -1,0 +1,35 @@
+{
+  "experiment": "PROME 网页学习实验 v2",
+  "timestamp": "2026-04-18T23:29:18.736952",
+  "total_duration": 0.7214241027832031,
+  "stages": [
+    {
+      "name": "环境验证",
+      "start": 1776526158.0155287,
+      "status": "success",
+      "details": {
+        "game_name": "杀戮尖塔2",
+        "max_pages": 2
+      },
+      "end": 1776526158.7359529,
+      "duration": 0.7204241752624512
+    },
+    {
+      "name": "初始化模块",
+      "start": 1776526158.7359529,
+      "status": "failed",
+      "details": {},
+      "end": 1776526158.7369528,
+      "duration": 0.0009999275207519531
+    }
+  ],
+  "metrics": {},
+  "errors": [
+    {
+      "stage": "初始化",
+      "error": "__init__() got an unexpected keyword argument 'db_path'",
+      "time": 1776526158.7369528
+    }
+  ],
+  "success": false
+}

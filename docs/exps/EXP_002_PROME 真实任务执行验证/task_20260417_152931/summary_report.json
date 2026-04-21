@@ -1,0 +1,41 @@
+{
+  "task_id": "aa6cfe26-1c6d-4ec5-a3c7-3cba68ce4ce6",
+  "task_description": "打开记事本，输入一段文字，保存到桌面",
+  "experiment_time": "2026-04-17T15:29:31.252337",
+  "summary": {
+    "total_execution_logs": 0,
+    "total_screenshots": 0,
+    "total_collaboration_logs": 0,
+    "total_system_snapshots": 2,
+    "total_events": 0,
+    "total_capability_assessments": 0,
+    "total_failures": 0
+  },
+  "by_system": {
+    "execution_system": {
+      "execution_logs_count": 0,
+      "screenshots_count": 0
+    },
+    "learning_system": {
+      "loops_logs_count": 0,
+      "distillation_logs_count": 0
+    },
+    "support_system": {
+      "events_count": 0
+    }
+  },
+  "collected_data": {
+    "execution_logs": 0,
+    "screenshots": 0,
+    "collaboration_logs": 0,
+    "system_snapshots": 0,
+    "events": 0,
+    "capability_assessments": 0,
+    "failures": 0
+  },
+  "compliance": {
+    "no_pyautogui_calls": true,
+    "no_active_monitoring": true,
+    "passive_collection_only": true
+  }
+}
